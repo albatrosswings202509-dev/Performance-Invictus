@@ -160,7 +160,7 @@ tr.hl td{background:#FFF8E5}tr.cl{cursor:pointer}tr.cl:hover td{background:var(-
 </div>
 
 <script>
-const API = 'https://script.google.com/macros/s/AKfycbylF9f9Tf2wu0gM6eAdy_5oyPiGA7iwZo-9OX9_jI8Ut_sGci6tdvTUd30KIDaUUw5l/exec';   // .../exec
+const API = 'https://script.google.com/macros/s/AKfycbylF9f9Tf2wu0gM6eAdy_5oyPiGA7iwZo-9OX9_jI8Ut_sGci6tdvTUd30KIDaUUw5l/exec ';   // .../exec
 const AUTO_REFRESH_MS = 5 * 60 * 1000, IDLE_LOGOUT_MS = 15 * 60 * 1000;
 async function api(p) { const r = await fetch(API + '?' + new URLSearchParams(p)); return r.json(); }
 
@@ -217,7 +217,7 @@ function confetti() { const c = $('conf'), cols = ['#C9A24A', '#1F63C6', '#1E9E6
 function summaryText() {
   const a = S.D.agent, nb = a.nextBucket, lines = [`📊 ${a.name} — Performance summary`, `Score: ${f2(a.score)} / ${f2(a.max)} • Bucket ${a.bucket} • Rank #${a.rank}/${S.D.total}`];
   if (nb) lines.push(`Next bucket ${nb.b}: ${f2(nb.need)} more pts needed`); else lines.push('In Bucket A 🎉');
-  lines.push('', 'KPI:'); a.order.forEach(n => { const p = a.p[n]; lines.push(`• ${n}: ${p.disp} (target ${p.target}) → ${p.pts >= 0 ? '' : '−'}${f2(Math.abs(p.pts))}${p.bonus ? '' : '/' + f2(p.max)} pts, ${p.band}`); });
+  lines.push('', 'KPI:'); a.order.forEach(n => { const p = a.p[n]; lines.push(`• ${n}: ${p.disp} (target ${p.target}) → ${p.pts >= 0 ? '' : '−'}${f2(Math.abs(p.pts))}${p.bonus ? '' : '/' + f2(p.max)} pts`); });
   return lines.join('\n');
 }
 function openSummary() { $('sumtxt').value = summaryText(); $('cpmsg').textContent = ''; $('modal').classList.add('on'); }
@@ -238,11 +238,11 @@ function render() {
     nav = ni('team', '🏠 Team overview') + ni('fails', '⚠ Fail & Invalid calls') + grp('kpi', 'Parameter sheets', D.params.map(n => ni('tparam', n, null, n)).join('')) +
       grp('ort', 'ORT metrics • CE · CFS · AHT', ORT.map(m => ni('tort', m.label, null, m.k)).join(''));
   } else {
-    nav = ni('home', '🏠 My scorecard') + ni('next', '🚀 Next bucket') + ni('stand', '👥 Team position');
+    nav = ni('home', '🏠 My scorecard') + ni('next', '🚀 Next bucket');
   }
   $('side').innerHTML = `<div class="dh"><img src="logo.png" alt=""><div><b>ALBATROSS WINGS</b><small>${esc(S.me.name || '')}</small></div><button onclick="toggleDrawer(false)">✕</button></div>` + nav;
   const v = tl ? (S.page === 'fails' ? failsView() : S.page === 'tparam' ? tparamView() : S.page === 'tort' ? tortView() : teamView()) :
-    (S.page === 'next' ? nextView() : S.page === 'stand' ? standView() : S.page === 'detail' ? detailView() : S.page === 'ortm' ? ortView() : homeView());
+    (S.page === 'next' ? nextView() : S.page === 'detail' ? detailView() : S.page === 'ortm' ? ortView() : homeView());
   $('view').innerHTML = v; footer(); post();
   if (S.page === 'home' && S.D.agent && S.D.agent.bucket === 'A' && !S.cf) { S.cf = 1; confetti(); }
 }
@@ -255,6 +255,7 @@ function post() {
     document.querySelectorAll('.pin[data-l]').forEach(b => b.style.left = b.dataset.l + '%');
   }, 40));
   document.querySelectorAll('.spot').forEach(c => c.onmousemove = e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+  calcReq();
   const q = $('q'); if (q) q.oninput = () => { S.q = q.value; const pos = q.selectionStart; render(); const n = $('q'); n.focus(); n.setSelectionRange(pos, pos); };
 }
 
@@ -270,12 +271,12 @@ function scCard(n, a, i, nc) {
   const p = a.p[n], col = COL[p.st];
   const w = p.bonus ? 0 : p.max ? Math.max(0, p.pts) / p.max * 100 : 0;
   return `<div class="card sc spot rise" style="--c:${col};animation-delay:${i * 40}ms${nc ? ';cursor:default' : ''}" ${nc ? '' : `onclick="go('detail','${esc(n)}')"`}>
-    <div class="nm"><span>${esc(n)}</span><span class="chip ${p.st}">${esc(p.band)}</span></div>
+    <div class="nm"><span>${esc(n)}</span><span class="chip ${p.st}">${p.bonus ? (p.pts >= 0 ? '+' : '−') + f2(Math.abs(p.pts)) : f2(p.pts)}</span></div>
     <div class="val">${esc(p.disp)}</div>
     <div class="meta"><span>Target</span><b>${esc(p.target)}</b></div>
     <div class="meta"><span>KPI score</span><b>${p.pts >= 0 ? '' : '−'}${f2(Math.abs(p.pts))}${p.bonus ? ' (bonus/penalty)' : ' / ' + f2(p.max)}</b></div>
     ${p.bonus ? '' : `<div class="bar"><i data-w="${w}" style="background:${col}"></i></div>`}
-    <div class="meta" style="margin-top:6px"><span>${p.next ? `Next: <b>${esc(p.next.label)}</b> → +${f2(p.next.gain)}` : (p.st === 'N' ? 'No data' : 'Best band ✓')}</span>${nc ? '' : '<span style="color:var(--blue)">Details →</span>'}</div></div>`;
+    <div class="meta" style="margin-top:6px"><span>${p.next ? `Next: <b>${esc(p.next.label)}</b> → +${f2(p.next.gain)}` : (p.st === 'N' ? 'No data' : 'Full score ✓')}</span>${nc ? '' : '<span style="color:var(--blue)">Details →</span>'}</div></div>`;
 }
 function homeView() {
   const a = S.D.agent, nb = a.nextBucket, st = S.D.standing;
@@ -286,7 +287,7 @@ function homeView() {
       <div class="lbl">${esc(a.skill)} • ${esc(a.tenure)} • TL ${esc(a.tl)}</div>
       <h2 style="margin:4px 0 10px">${esc(a.name)}</h2>
       <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="bk big bk${a.bucket}">${a.bucket}</span>
-        <div><div style="font:700 15px Montserrat">Bucket ${a.bucket}${st && st.overall != null ? ` • Team e top ${100 - st.overall}% e` : ''}</div>
+        <div><div style="font:700 15px Montserrat">Bucket ${a.bucket}</div>
         <div style="color:var(--mut);font-size:13.5px">${nb ? `<b style="color:var(--navy)">${f2(nb.need)}</b> more points needed to reach Bucket <b>${nb.b}</b>` : '🎉 You are at the top (Bucket A)!'}</div></div></div>
       <div style="color:var(--mut);font-size:12.5px;margin-top:8px">Base ${f2(a.base)} ${a.bonus >= 0 ? '+' : '−'} bonus/penalty ${f2(Math.abs(a.bonus))} • Rank #${a.rank}/${S.D.total}</div>
     </div></div>${bucketTrack(a)}
@@ -298,13 +299,13 @@ function homeView() {
 // ---------- AGENT: next bucket roadmap ----------
 function nextView() {
   const a = S.D.agent, nb = a.nextBucket;
-  if (!nb) return `<div class="card hero rise"><h2>🎉 Bucket A</h2><p>You are in the top bucket. Score ${f2(a.score)} / ${f2(a.max)}. Keep every KPI on target to avoid penalties and band drops.</p></div>`;
+  if (!nb) return `<div class="card hero rise"><h2>🎉 Bucket A</h2><p>You are in the top bucket. Score ${f2(a.score)} / ${f2(a.max)}. Keep every KPI on target to avoid penalties and score drops.</p></div>`;
   const acts = a.order.map(n => ({ n, p: a.p[n] })).filter(x => x.p.next && x.p.next.gain > 0).sort((x, y) => y.p.next.gain - x.p.next.gain);
   let cum = 0, hit = false;
   const steps = acts.map((x, i) => { cum += x.p.next.gain; const done = cum >= nb.need - 1e-9 && !hit; if (done) hit = true;
-    const bonus = x.p.bonus ? (x.p.band === 'Penalty' ? 'Remove the penalty' : 'Earn the bonus') : 'Move up a band';
-    return `<div class="step ${done ? 'done' : ''}"><div class="n">${i + 1}</div><div style="flex:1"><b>${esc(x.n)}</b> <span class="chip ${x.p.st}">${esc(x.p.band)}</span>
-      <div style="font-size:13.5px;color:var(--mut)">Now <b>${esc(x.p.disp)}</b> (target ${esc(x.p.target)}) → <b style="color:var(--navy)">${bonus}: ${esc(x.p.next.label)}</b> (${esc(x.p.next.band)})</div>
+    const bonus = x.p.bonus ? (x.p.band === 'Penalty' ? 'Remove the penalty' : 'Earn the bonus') : 'Improve to';
+    return `<div class="step ${done ? 'done' : ''}"><div class="n">${i + 1}</div><div style="flex:1"><b>${esc(x.n)}</b> <span class="chip ${x.p.st}">${x.p.bonus ? (x.p.pts >= 0 ? '+' : '−') + f2(Math.abs(x.p.pts)) : f2(x.p.pts)}</span>
+      <div style="font-size:13.5px;color:var(--mut)">Now <b>${esc(x.p.disp)}</b> (target ${esc(x.p.target)}) → <b style="color:var(--navy)">${bonus}: ${esc(x.p.next.label)}</b> → score ${f2(x.p.pts + x.p.next.gain)}</div>
       <div style="font-size:12px;color:var(--mut)">Cumulative +${f2(cum)} pts${cum >= nb.need - 1e-9 ? ` ≥ ${f2(nb.need)} ✓` : ''}</div></div><div class="gain">+${f2(x.p.next.gain)}</div></div>`; }).join('');
   const maxGain = acts.reduce((s, x) => s + x.p.next.gain, 0);
   return `<div class="grid"><div class="card hero rise"><div class="lbl">Next bucket</div>
@@ -313,22 +314,50 @@ function nextView() {
   <div class="card rise"><h3 style="margin-bottom:6px">Where to focus (most points first)</h3>${steps || '<div class="empty">No improvement path found — please check the data.</div>'}</div></div>`;
 }
 
-// ---------- AGENT: team position (anonymous) ----------
-function standView() {
-  const a = S.D.agent, st = S.D.standing, rows = a.order.filter(n => st.byParam[n]).map(n => ({ n, s: st.byParam[n], p: a.p[n] }));
-  const focus = rows.filter(r => r.s.ahead != null).sort((x, y) => x.s.ahead - y.s.ahead).slice(0, 3);
-  const bc = { A: '#1E9E6A', B: '#1F63C6', C: '#E0A100', D: '#D64545' };
-  return `<div class="grid">
-  <div class="card hero rise"><div class="lbl">Your position in the team (anonymous — no names are shown)</div>
-    <h2 style="margin:6px 0">You are ahead of <span data-cu="${st.overall || 0}" data-d="0" data-s="%">0%</span> of the team</h2>
-    <p style="margin:0;color:var(--mut)">Your score ${f2(a.score)} • Team average ${f2(st.teamAvgScore)} • Total ${st.n} agents</p></div>
-  <div class="card rise"><h3 style="margin-bottom:10px">Bucket distribution (team)</h3>
-    ${['A', 'B', 'C', 'D'].map(b => `<div class="pbar"><div class="row"><span><span class="bk s bk${b}">${b}</span> ${b === a.bucket ? '<b>← you</b>' : ''}</span><b>${st.bucketPct[b]}%</b></div><div class="bar"><i data-w="${st.bucketPct[b]}" style="background:${bc[b]}"></i></div></div>`).join('')}</div>
-  <div class="card rise"><h3 style="margin-bottom:6px">🎯 Focus area</h3><p style="color:var(--mut);margin:0 0 6px">Where you are furthest behind the team:</p>
-    ${focus.map(r => `<div class="step"><div class="n" style="background:var(--r)">!</div><div style="flex:1"><b>${esc(r.n)}</b><div style="font-size:13px;color:var(--mut)">You: <b>${esc(r.p.disp)}</b> • Team avg: <b>${esc(r.s.teamDisp)}</b> • Ahead of ${r.s.ahead}% of the team</div></div><button class="btn sm" onclick="go('detail','${esc(r.n)}')">Details</button></div>`).join('') || '<div class="empty">No data</div>'}</div>
-  <div class="card rise"><h3 style="margin-bottom:6px">By parameter — you vs team</h3><p style="color:var(--mut);margin:0 0 10px;font-size:13px">Bar = % of the maximum points you earn. Dark marker = team average.</p>
-    ${rows.map(r => `<div class="pbar"><div class="row"><span><b>${esc(r.n)}</b></span><span style="color:var(--mut)">You ${r.s.mine == null ? '–' : r.s.mine + '%'} • Team ${r.s.team == null ? '–' : r.s.team + '%'} • ${r.s.ahead == null ? 'No data' : 'Ahead of ' + r.s.ahead + '% of team'}</span></div>
-      <div class="dual"><i data-w="${r.s.mine || 0}" style="background:${COL[r.p.st]}"></i><u data-l="${r.s.team || 0}" style="left:0"></u></div></div>`).join('')}</div></div>`;
+
+// ---------- required-to-meet-target helpers ----------
+function parseTarget(n, p) {
+  const m = String(p.target || '').match(/(<=|>=|<|>)?\s*([\d.]+)\s*(%?)/); if (!m) return null;
+  const pct = m[3] === '%', val = parseFloat(m[2]) / (pct ? 100 : 1), lo = ['Critical Error', 'Valid Complaint', 'AHT'].includes(n) || m[1] === '<=' || m[1] === '<';
+  return { v: val, pct, lo };
+}
+function gapText(n, p) {
+  if (p.bonus || p.v == null || typeof p.v === 'boolean') return '';
+  const t = parseTarget(n, p); if (!t) return '';
+  const cur = p.v, ok = t.lo ? cur <= t.v + 1e-9 : cur >= t.v - 1e-9;
+  const fmt = v => t.pct ? (Math.round(v * 10000) / 100) + '%' : n === 'AHT' ? (Math.round(v * 10) / 10) + 's' : String(Math.round(v * 100) / 100);
+  if (ok) return `<b class="tg">✓ Target met</b> — you are at ${fmt(cur)} (target ${t.lo ? '≤' : '≥'} ${fmt(t.v)}).`;
+  const gap = Math.abs(t.v - cur), g = t.pct ? (Math.round(gap * 10000) / 100) + ' pt' : n === 'AHT' ? (Math.round(gap * 10) / 10) + 's' : String(Math.round(gap * 100) / 100);
+  return `<b class="tr">Below target</b> — required ${t.lo ? '≤' : '≥'} <b>${fmt(t.v)}</b>, you are at ${fmt(cur)}. Gap: <b>${g}</b> ${t.lo ? 'to reduce' : 'to improve'}.`;
+}
+function calcReq() {
+  const el = $('reqT'); if (!el) return; const G = +el.dataset.g, N = +el.dataset.n, lo = el.dataset.dir === 'lo', lab = el.dataset.l, T = parseFloat(el.value) / 100, out = $('reqOut');
+  if (!(T > 0 && T <= 1)) { out.innerHTML = lo && T === 0 ? 'A 0% target cannot be reached with past records — keep every future audit clean.' : 'Enter a target between 1 and 100.'; return; }
+  const cur = N ? G / N : 0, pc = v => (Math.round(v * 10000) / 100) + '%';
+  if (!lo) {
+    if (cur >= T - 1e-9) { const room = Math.floor(G / T - N + 1e-9); out.innerHTML = `✅ You are already at <b>${pc(cur)}</b>. You can afford up to <b>${Math.max(0, room)}</b> more misses before dropping below ${pc(T)}.`; }
+    else if (T >= 1) out.innerHTML = '100% cannot be reached because of past records.';
+    else { const x = Math.ceil((T * N - G) / (1 - T) - 1e-9); out.innerHTML = `Now <b>${pc(cur)}</b> (${G}/${N}). To reach <b>${pc(T)}</b> you need <b>${x}</b> more ${esc(lab)} <b>in a row</b> (no misses) → ${G + x}/${N + x} = ${pc((G + x) / (N + x))}.`; }
+  } else {
+    if (cur <= T + 1e-9) out.innerHTML = `✅ You are at <b>${pc(cur)}</b>, already within ${pc(T)}.`;
+    else { const y = Math.ceil(G / T - N - 1e-9); out.innerHTML = `Now <b>${pc(cur)}</b> (${G}/${N}). To get to <b>${pc(T)}</b> you need <b>${y}</b> more clean records in a row (no new ${esc(lab)}) → ${G}/${N + y} = ${pc(G / (N + y))}.`; }
+  }
+}
+function reqBox(n, p, d) {
+  const g = gapText(n, p); let calc = '';
+  if (d && d.counts && d.counts.total) {
+    const t = parseTarget(n, p), def = t ? Math.round(t.v * 10000) / 100 : 93, c = d.counts;
+    calc = `<div style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)"><div class="lbl" style="margin-bottom:6px">Required to reach a target %</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span>Target</span><input id="reqT" type="number" step="0.5" min="1" max="100" value="${def}" data-g="${c.good}" data-n="${c.total}" data-dir="${c.dir}" data-l="${esc(c.label)}" oninput="calcReq()" style="width:90px;padding:8px 10px;border:1px solid var(--line);border-radius:10px"><span>%</span><span style="color:var(--mut);font-size:12.5px">(type any target, e.g. 93)</span></div>
+      <div id="reqOut" style="margin-top:10px;font-size:14px;line-height:1.5"></div></div>`;
+  }
+  if (!g && !calc) return '';
+  return `<div class="card rise" id="sec-req" style="border-color:#F1E2B3;background:linear-gradient(90deg,#FFF9E6,#fff)"><h3 style="margin-bottom:8px">🎯 Required to meet target</h3><div style="font-size:14px;line-height:1.5">${g || ''}</div>${calc}</div>`;
+}
+function tblHtml(cols, rows, emptyMsg) {
+  if (!cols.length) return '';
+  if (!rows.length) return `<div class="empty">${emptyMsg}</div>`;
+  return `<div class="tw"><table><tr>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td class="${String(c).length > 60 ? 'w' : ''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
 }
 
 // ---------- AGENT: parameter detail ----------
@@ -338,17 +367,19 @@ function detailView() {
   const cached = S.det[key];
   if (!cached) { S.det[key] = 'loading'; api({ action: 'detail', token: S.token, id: a.id, month: $('month').value || '' }).then(r => { S.det[key] = r.ok ? r.details : { err: r.error }; if (S.page === 'detail') render(); }).catch(() => { S.det[key] = { err: 'Connection problem' }; if (S.page === 'detail') render(); }); }
   const d = cached && cached !== 'loading' ? cached[n] : null;
-  const ladder = p.ladder.map(l => `<tr class="${l.band === p.band ? 'hl' : ''}"><td>${esc(l.band)}${l.band === p.band ? ' <b>← you</b>' : (p.next && l.band === p.next.band ? ' <span class="chip G">next</span>' : '')}</td><td>${esc(l.label)}</td><td>${l.pts >= 0 ? '+' : ''}${f2(l.pts)}</td></tr>`).join('');
+  const ladder = p.ladder.map(l => { const me = l.band === p.band, nx = p.next && l.band === p.next.band; return `<tr class="${me ? 'hl' : ''}"><td>${p.bonus ? esc(l.band) + ': ' : ''}${esc(l.label)}${me ? ' <b>← you</b>' : (nx ? ' <span class="chip G">next</span>' : '')}</td><td><b>${l.pts >= 0 ? '' : '−'}${f2(Math.abs(l.pts))}</b></td></tr>`; }).join('');
   let body;
   if (!cached || cached === 'loading') body = '<div class="empty">Loading details…</div>';
   else if (cached.err) body = `<div class="empty">${esc(cached.err)}</div>`;
   else if (!d) body = '<div class="empty">No separate details for this parameter.</div>';
   else body = `${d.summary.length ? `<div class="sum" style="margin-bottom:14px">${d.summary.map(s => `<div><small>${esc(s[0])}</small><b>${esc(s[1])}</b></div>`).join('')}</div>` : ''}
-    ${d.cols.length ? (d.rows.length ? `<div class="tw"><table><tr>${d.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${d.rows.map(r => `<tr>${r.map(c => `<td class="${String(c).length > 60 ? 'w' : ''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>` : '<div class="empty">🎉 No fail / invalid records for this parameter</div>') : ''}`;
+    ${tblHtml(d.cols, d.rows, '🎉 No fail / invalid records for this parameter')}
+    ${(d.more || []).map(m => `<h4 style="margin:18px 0 8px">${esc(m.title)}</h4>` + tblHtml(m.cols, m.rows, '🎉 None')).join('')}`;
   return `<div class="grid"><div><button class="back" onclick="go('home')">← Back to scorecards</button></div>
   <div id="sec-sc">${scCard(n, a, 0, true)}</div>
-  <div class="grid g2"><div class="card rise" id="sec-lad"><h3 style="margin-bottom:8px">Band ladder</h3><div class="tw"><table><tr><th>Band</th><th>Condition</th><th>Points</th></tr>${ladder}</table></div></div>
-  <div class="card rise" id="sec-how"><h3 style="margin-bottom:8px">How to earn more points</h3>${p.next ? `<p style="margin:0">Reach <b>${esc(p.next.label)}</b> to move to <b>${esc(p.next.band)}</b> → <b class="tg">+${f2(p.next.gain)} pts</b></p>` : '<p style="margin:0">You are already in the best band for this parameter. 👏</p>'}</div></div>
+  ${reqBox(n, p, d)}
+  <div class="grid g2"><div class="card rise" id="sec-lad"><h3 style="margin-bottom:8px">Score table</h3><div class="tw"><table><tr><th>Condition</th><th>KPI score</th></tr>${ladder}</table></div></div>
+  <div class="card rise" id="sec-how"><h3 style="margin-bottom:8px">How to earn more points</h3>${p.next ? `<p style="margin:0">Reach <b>${esc(p.next.label)}</b> to score <b>${f2(p.pts + p.next.gain)}</b> → <b class="tg">+${f2(p.next.gain)} pts</b></p>` : '<p style="margin:0">You are already in the best band for this parameter. 👏</p>'}</div></div>
   <div class="card rise" id="sec-det"><h3 style="margin-bottom:10px">Details — call / day wise</h3>${body}</div></div>`;
 }
 
@@ -364,7 +395,7 @@ function ortView() {
   else if (!d) body = '<div class="empty">No data</div>';
   else body = `${d.summary.length ? `<div class="sum" style="margin-bottom:14px">${d.summary.map(s => `<div><small>${esc(s[0])}</small><b>${esc(s[1])}</b></div>`).join('')}</div>` : ''}${d.rows.length ? `<div class="tw"><table><tr>${d.cols.map(x => `<th>${esc(x)}</th>`).join('')}</tr>${d.rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>` : '<div class="empty">No day-wise data for this metric</div>'}`;
   return `<div class="grid"><div class="card hero rise"><div class="lbl">ORT metric</div><h2 style="margin:4px 0 12px">${m.label}</h2>
-    <div class="sum"><div><small>You</small><b>${esc(o.disp)}</b></div><div><small>Team avg</small><b>${esc(st.teamDisp || '–')}</b></div><div><small>Team position</small><b>${st.ahead == null ? '–' : 'Top ' + (100 - st.ahead) + '%'}</b></div></div>
+    <div class="sum"><div><small>You</small><b>${esc(o.disp)}</b></div><div><small>Team avg</small><b>${esc(st.teamDisp || '–')}</b></div></div>
     <p style="color:var(--mut);font-size:13px;margin:12px 0 0">This metric is for tracking only (anonymous team comparison). ${m.k === 'AHT' ? 'Lower AHT is better, and AHT also has its own scored KPI page.' : ''}</p></div>
   <div class="card rise"><h3 style="margin-bottom:10px">Din wise details</h3>${body}</div></div>`;
 }
@@ -398,9 +429,9 @@ function tparamView() {
   const ex = (L[0] || {}).p ? L[0].p[n] : null, ok = L.filter(a => a.p[n].st === 'G').length, bad = L.filter(a => a.p[n].st === 'R').length;
   return `<div class="grid"><div class="card hero rise"><div class="lbl">Parameter sheet</div><h2 style="margin:4px 0 8px">${esc(n)}</h2>
     <div class="sum"><div><small>Target</small><b>${ex ? esc(ex.target) : '–'}</b></div><div><small>Green</small><b class="tg">${ok}</b></div><div><small>Red</small><b class="tr">${bad}</b></div><div><small>Agents</small><b>${L.length}</b></div></div></div>
-  <div class="card rise tw"><table><tr><th>#</th><th>Agent</th><th>Skill</th><th>Actual</th><th>Target</th><th>Band</th><th>Points</th><th>Total score</th><th>Bucket</th></tr>
+  <div class="card rise tw"><table><tr><th>#</th><th>Agent</th><th>Skill</th><th>Actual</th><th>Target</th><th>KPI score</th><th>Total score</th><th>Bucket</th></tr>
   ${L.map((a, i) => { const p = a.p[n]; return `<tr class="cl" onclick="viewAs('${a.id}')"><td>${i + 1}</td><td><b>${esc(a.name)}</b><br><small style="color:var(--mut)">${esc(a.id)}</small></td><td>${esc(a.skill)}${a.tenure === 'OJT' ? ' (OJT)' : ''}</td>
-    <td><span class="dot ${p.st}"></span><b>${esc(p.disp)}</b></td><td>${esc(p.target)}</td><td>${esc(p.band)}</td><td>${p.pts >= 0 ? '+' : ''}${f2(p.pts)}${p.bonus ? '' : ' / ' + f2(p.max)}</td><td>${f2(a.score)}</td><td><span class="bk s bk${a.bucket}">${a.bucket}</span></td></tr>`; }).join('')}</table></div></div>`;
+    <td><span class="dot ${p.st}"></span><b>${esc(p.disp)}</b></td><td>${esc(p.target)}</td><td><b>${p.pts >= 0 ? '' : '−'}${f2(Math.abs(p.pts))}</b>${p.bonus ? '' : ' / ' + f2(p.max)}</td><td>${f2(a.score)}</td><td><span class="bk s bk${a.bucket}">${a.bucket}</span></td></tr>`; }).join('')}</table></div></div>`;
 }
 function failsView() {
   if (!S.fails) { S.fails = 'loading'; api({ action: 'fails', token: S.token, month: $('month').value || '' }).then(r => { S.fails = r.ok ? r.items : { err: r.error }; if (S.page === 'fails') render(); }).catch(() => { S.fails = { err: 'Connection problem' }; if (S.page === 'fails') render(); }); }
