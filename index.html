@@ -160,7 +160,7 @@ tr.hl td{background:#FFF8E5}tr.cl{cursor:pointer}tr.cl:hover td{background:var(-
 </div>
 
 <script>
-const API = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';   // .../exec
+const API = 'https://script.google.com/macros/s/AKfycbylF9f9Tf2wu0gM6eAdy_5oyPiGA7iwZo-9OX9_jI8Ut_sGci6tdvTUd30KIDaUUw5l/exec';   // .../exec
 const AUTO_REFRESH_MS = 5 * 60 * 1000, IDLE_LOGOUT_MS = 15 * 60 * 1000;
 async function api(p) { const r = await fetch(API + '?' + new URLSearchParams(p)); return r.json(); }
 
