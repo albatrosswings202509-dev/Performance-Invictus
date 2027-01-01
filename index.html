@@ -160,7 +160,7 @@ tr.hl td{background:#FFF8E5}tr.cl{cursor:pointer}tr.cl:hover td{background:var(-
 </div>
 
 <script>
-const API = 'https://script.google.com/macros/s/AKfycbylF9f9Tf2wu0gM6eAdy_5oyPiGA7iwZo-9OX9_jI8Ut_sGci6tdvTUd30KIDaUUw5l/exec ';   // .../exec
+const API = 'https://script.google.com/macros/s/AKfycbylF9f9Tf2wu0gM6eAdy_5oyPiGA7iwZo-9OX9_jI8Ut_sGci6tdvTUd30KIDaUUw5l/exec';   // .../exec
 const AUTO_REFRESH_MS = 5 * 60 * 1000, IDLE_LOGOUT_MS = 15 * 60 * 1000;
 async function api(p) { const r = await fetch(API + '?' + new URLSearchParams(p)); return r.json(); }
 
@@ -181,7 +181,7 @@ async function doLogin() {
     if (!r.ok) return $('lerr').textContent = r.error;
     S.token = r.token; S.me = r.user; 
     S.page = r.user.role === 'tl' ? 'team' : 'home'; S.as = null; start();
-  } catch (e) { $('lerr').textContent = 'Cannot connect to the server'; }
+  } catch (e) { $('lerr').textContent = API.indexOf('PASTE_YOUR') >= 0 ? 'API URL is not set in index.html' : 'Cannot connect to the server (' + (e && e.message ? e.message : e) + ') — API: ' + API.slice(0, 48) + '…'; }
 }
 function logout(msg) { S.cf = 0;
   S.token = null; S.me = null; S.D = null; S.as = null; S.det = {}; S.fails = null;
