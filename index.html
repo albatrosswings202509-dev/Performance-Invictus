@@ -440,9 +440,9 @@ function tparamView() {
   const ex = (L[0] || {}).p ? L[0].p[n] : null, ok = L.filter(a => a.p[n].st === 'G').length, bad = L.filter(a => a.p[n].st === 'R').length;
   return `<div class="grid"><div class="card hero rise"><div class="lbl">Parameter sheet</div><h2 style="margin:4px 0 8px">${esc(n)}</h2>
     <div class="sum"><div><small>Target</small><b>${ex ? esc(ex.target) : '–'}</b></div><div><small>Green</small><b class="tg">${ok}</b></div><div><small>Red</small><b class="tr">${bad}</b></div><div><small>Agents</small><b>${L.length}</b></div></div></div>
-  <div class="card rise tw"><table><tr><th>#</th><th>Agent</th><th>Skill</th><th>Actual</th><th>Target</th><th>KPI score</th></tr>
+  <div class="card rise tw"><table><tr><th>#</th><th>Agent</th><th>Skill</th><th>Actual</th><th>Target</th></tr>
   ${L.map((a, i) => { const p = a.p[n]; return `<tr class="cl" onclick="viewAs('${a.id}')"><td>${i + 1}</td><td><b>${esc(a.name)}</b><br><small style="color:var(--mut)">${esc(a.id)}</small></td><td>${esc(a.skill)}${a.tenure === 'OJT' ? ' (OJT)' : ''}</td>
-    <td><span class="dot ${p.st}"></span><b>${esc(p.disp)}</b></td><td>${esc(p.target)}</td><td><b>${p.pts >= 0 ? '' : '−'}${f2(Math.abs(p.pts))}</b>${p.bonus ? '' : ' / ' + f2(p.max)}</td></tr>`; }).join('')}</table></div></div>`;
+    <td><span class="dot ${p.st}"></span><b>${esc(p.disp)}</b></td><td>${esc(p.target)}</td></tr>`; }).join('')}</table></div></div>`;
 }
 function failsView() {
   if (!S.fails) { S.fails = 'loading'; api({ action: 'fails', token: S.token, month: $('month').value || '' }).then(r => { S.fails = r.ok ? r.items : { err: r.error }; if (S.page === 'fails') render(); }).catch(() => { S.fails = { err: 'Connection problem' }; if (S.page === 'fails') render(); }); }
