@@ -179,29 +179,38 @@ async function doLogin() {
   try {
     const r = await api({ action: 'login', id: $('uid').value, pin: $('pin').value });
     if (!r.ok) return $('lerr').textContent = r.error;
-    S.token = r.token; S.me = r.user; 
-    S.page = r.user.role === 'tl' ? 'team' : 'home'; S.as = null; start();
-  } catch (e) { $('lerr').textContent = API.indexOf('PASTE_YOUR') >= 0 ? 'API URL is not set in index.html' : 'Cannot connect to the server (' + (e && e.message ? e.message : e) + ') — API: ' + API.slice(0, 48) + '…'; }
+    S.token = r.token; S.me = r.user; S.as = null;
+    S.page = r.user.role === 'tl' ? 'team' : 'home';
+    start(r.first && r.first.ok ? r.first : null);
+  } catch (e) { $('lerr').textContent = 'Cannot connect to the server (' + (e && e.message || e) + ')'; }
 }
 function logout(msg) { S.cf = 0;
+  try { localStorage.removeItem('alb_sess'); } catch (e) {}
   S.token = null; S.me = null; S.D = null; S.as = null; S.det = {}; S.fails = null;
   $('app').classList.add('hide'); $('login').classList.remove('hide'); $('lerr').textContent = msg || '';
 }
 async function load() {
   const r = await api({ action: 'data', token: S.token, month: $('month').value || '', as: S.as || '' });
   if (!r.ok) { if (r.error === 'SESSION_EXPIRED') return logout('Session expired, please log in again'); alert(r.error); return false; }
-  S.D = r; return true;
+  S.D = r; saveSess(); return true;
 }
 async function refresh(manual) {
   S.det = {}; S.fails = null; $('upd').textContent = 'Loading…';
   try { if (await load()) { render(); if (manual) { $('upd').textContent = '✓ Updated'; setTimeout(footer, 1500); } } } catch (e) { $('upd').textContent = 'Connection problem — please refresh'; }
 }
-async function start() {
+function saveSess() { try { if (S.token && S.D && !S.as) localStorage.setItem('alb_sess', JSON.stringify({ t: Date.now(), token: S.token, me: S.me, D: S.D, page: S.page })); } catch (e) {} }
+function prefetch() {
+  if (!S.D || !S.D.agent || !agentMode()) return;
+  const a = S.D.agent, key = a.id + '|' + ($('month').value || '');
+  if (!S.det[key]) { S.det[key] = 'loading'; api({ action: 'detail', token: S.token, id: a.id, month: $('month').value || '' }).then(r => { S.det[key] = r.ok ? r.details : { err: r.error }; if (S.page !== 'home' && S.page !== 'next') render(); }).catch(() => { delete S.det[key]; }); }
+}
+async function start(pre) {
   $('login').classList.add('hide'); $('app').classList.remove('hide');
-  if (!(await load())) return;
+  if (pre) S.D = pre; else if (!(await load())) return;
+  saveSess();
   $('month').innerHTML = '<option value="">All months</option>' + (S.D.months || []).map(m => `<option>${esc(m)}</option>`).join('');
   $('month').classList.toggle('hide', !(S.D.months || []).length);
-  render();
+  render(); prefetch();
   if (!window._iv) window._iv = setInterval(() => S.token && refresh(), AUTO_REFRESH_MS);
   bumpIdle();
 }
@@ -293,7 +302,9 @@ function homeView() {
     </div></div>${bucketTrack(a)}
     <div style="display:flex;gap:8px;flex-wrap:wrap">${nb ? `<button class="btn" onclick="go('next')">Where should I focus? → </button>` : ''}<button class="btn navy" onclick="openSummary()">📋 Summary copy (WhatsApp)</button></div></div>
   <div class="lbl" style="margin-top:6px">Your KPI scorecards — click a card for details</div>
-  <div class="grid g3">${a.order.map((n, i) => scCard(n, a, i)).join('')}</div></div>`;
+  <div class="grid g3">${a.order.map((n, i) => scCard(n, a, i)).join('')}</div>
+  <div class="lbl" style="margin-top:10px">Tracking metrics (not scored) — click for day-wise details</div>
+  <div class="grid g3">${ORT.map(m => `<div class="card rise cl" style="cursor:pointer;padding:14px 16px" onclick="go('ortm','${m.k}')"><div class="lbl">${m.k === 'CFS%' ? 'CFS' : m.k === 'CE%' ? 'CE' : 'AHT'}</div><div style="font:700 24px Montserrat;color:var(--navy)">${esc(a.ort[m.k].disp)}</div><small style="color:var(--mut)">Tap to see day-wise</small></div>`).join('')}</div></div>`;
 }
 
 // ---------- AGENT: next bucket roadmap ----------
@@ -397,7 +408,7 @@ function ortView() {
   return `<div class="grid"><div class="card hero rise"><div class="lbl">ORT metric</div><h2 style="margin:4px 0 12px">${m.label}</h2>
     <div class="sum"><div><small>You</small><b>${esc(o.disp)}</b></div><div><small>Team avg</small><b>${esc(st.teamDisp || '–')}</b></div></div>
     <p style="color:var(--mut);font-size:13px;margin:12px 0 0">This metric is for tracking only (anonymous team comparison). ${m.k === 'AHT' ? 'Lower AHT is better, and AHT also has its own scored KPI page.' : ''}</p></div>
-  <div class="card rise"><h3 style="margin-bottom:10px">Din wise details</h3>${body}</div></div>`;
+  <div class="card rise"><h3 style="margin-bottom:10px">Day-wise details</h3>${body}</div></div>`;
 }
 function tortView() {
   const D = S.D, k = S.param || 'AHT', m = ORT.find(x => x.k === k) || ORT[0];
@@ -406,9 +417,9 @@ function tortView() {
   const fmt = v => v == null ? '–' : (m.k === 'AHT' ? (Math.round(v * 10) / 10) + 's' : (Math.round(v * 10000) / 100) + '%');
   return `<div class="grid"><div class="card hero rise"><div class="lbl">ORT metric sheet</div><h2 style="margin:4px 0 10px">${m.label}</h2>
     <div class="sum"><div><small>Team avg</small><b>${fmt(avg)}</b></div><div><small>Best</small><b class="tg">${vals.length ? fmt(m.lo ? Math.min(...vals) : Math.max(...vals)) : '–'}</b></div><div><small>Lowest</small><b class="tr">${vals.length ? fmt(m.lo ? Math.max(...vals) : Math.min(...vals)) : '–'}</b></div><div><small>Agents</small><b>${vals.length}/${L.length}</b></div></div></div>
-  <div class="card rise tw"><table><tr><th>#</th><th>Agent</th><th>Skill</th><th>${m.label}</th><th>vs team avg</th><th>Bucket</th></tr>
+  <div class="card rise tw"><table><tr><th>#</th><th>Agent</th><th>Skill</th><th>${m.label}</th><th>vs team avg</th></tr>
   ${L.map((a, i) => { const v = a.ort[m.k].v, diff = v == null || avg == null ? '–' : (m.k === 'AHT' ? (v - avg >= 0 ? '+' : '') + (Math.round((v - avg) * 10) / 10) + 's' : (v - avg >= 0 ? '+' : '') + (Math.round((v - avg) * 10000) / 100) + ' pt'); const good = v != null && avg != null && (m.lo ? v <= avg : v >= avg);
-    return `<tr class="cl" onclick="viewAs('${a.id}')"><td>${i + 1}</td><td><b>${esc(a.name)}</b><br><small style="color:var(--mut)">${esc(a.id)}</small></td><td>${esc(a.skill)}${a.tenure === 'OJT' ? ' (OJT)' : ''}</td><td><span class="dot ${v == null ? 'N' : good ? 'G' : 'R'}"></span><b>${esc(a.ort[m.k].disp)}</b></td><td>${diff}</td><td><span class="bk s bk${a.bucket}">${a.bucket}</span></td></tr>`; }).join('')}</table></div></div>`;
+    return `<tr class="cl" onclick="viewAs('${a.id}')"><td>${i + 1}</td><td><b>${esc(a.name)}</b><br><small style="color:var(--mut)">${esc(a.id)}</small></td><td>${esc(a.skill)}${a.tenure === 'OJT' ? ' (OJT)' : ''}</td><td><span class="dot ${v == null ? 'N' : good ? 'G' : 'R'}"></span><b>${esc(a.ort[m.k].disp)}</b></td><td>${diff}</td></tr>`; }).join('')}</table></div></div>`;
 }
 
 // ---------- TL ----------
@@ -429,9 +440,9 @@ function tparamView() {
   const ex = (L[0] || {}).p ? L[0].p[n] : null, ok = L.filter(a => a.p[n].st === 'G').length, bad = L.filter(a => a.p[n].st === 'R').length;
   return `<div class="grid"><div class="card hero rise"><div class="lbl">Parameter sheet</div><h2 style="margin:4px 0 8px">${esc(n)}</h2>
     <div class="sum"><div><small>Target</small><b>${ex ? esc(ex.target) : '–'}</b></div><div><small>Green</small><b class="tg">${ok}</b></div><div><small>Red</small><b class="tr">${bad}</b></div><div><small>Agents</small><b>${L.length}</b></div></div></div>
-  <div class="card rise tw"><table><tr><th>#</th><th>Agent</th><th>Skill</th><th>Actual</th><th>Target</th><th>KPI score</th><th>Total score</th><th>Bucket</th></tr>
+  <div class="card rise tw"><table><tr><th>#</th><th>Agent</th><th>Skill</th><th>Actual</th><th>Target</th><th>KPI score</th></tr>
   ${L.map((a, i) => { const p = a.p[n]; return `<tr class="cl" onclick="viewAs('${a.id}')"><td>${i + 1}</td><td><b>${esc(a.name)}</b><br><small style="color:var(--mut)">${esc(a.id)}</small></td><td>${esc(a.skill)}${a.tenure === 'OJT' ? ' (OJT)' : ''}</td>
-    <td><span class="dot ${p.st}"></span><b>${esc(p.disp)}</b></td><td>${esc(p.target)}</td><td><b>${p.pts >= 0 ? '' : '−'}${f2(Math.abs(p.pts))}</b>${p.bonus ? '' : ' / ' + f2(p.max)}</td><td>${f2(a.score)}</td><td><span class="bk s bk${a.bucket}">${a.bucket}</span></td></tr>`; }).join('')}</table></div></div>`;
+    <td><span class="dot ${p.st}"></span><b>${esc(p.disp)}</b></td><td>${esc(p.target)}</td><td><b>${p.pts >= 0 ? '' : '−'}${f2(Math.abs(p.pts))}</b>${p.bonus ? '' : ' / ' + f2(p.max)}</td></tr>`; }).join('')}</table></div></div>`;
 }
 function failsView() {
   if (!S.fails) { S.fails = 'loading'; api({ action: 'fails', token: S.token, month: $('month').value || '' }).then(r => { S.fails = r.ok ? r.items : { err: r.error }; if (S.page === 'fails') render(); }).catch(() => { S.fails = { err: 'Connection problem' }; if (S.page === 'fails') render(); }); }
@@ -448,6 +459,12 @@ function failsView() {
   ${L.map(i => `<tr class="cl" onclick="viewAs('${i.id}')"><td><b>${esc(i.agent)}</b></td><td><span class="chip ${i.type === 'Critical Error' ? 'R' : i.type === 'Valid Complaint' ? 'A' : 'N'}">${esc(i.type)}</span></td><td>${esc(i.date)}</td><td>${esc(i.ref)}</td><td class="w">${esc(i.note)}</td></tr>`).join('')}</table></div></div>`;
 }
 
+(function restore() {
+  try {
+    const x = JSON.parse(localStorage.getItem('alb_sess') || 'null');
+    if (x && x.token && x.D && Date.now() - x.t < 6 * 3600 * 1000) { S.token = x.token; S.me = x.me; S.page = x.page === 'detail' || x.page === 'ortm' ? (x.me.role === 'tl' ? 'team' : 'home') : x.page; start(x.D); setTimeout(() => S.token && refresh(), 50); }
+  } catch (e) { try { localStorage.removeItem('alb_sess'); } catch (_) {} }
+})();
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && !$('login').classList.contains('hide')) doLogin(); });
 </script>
 </body>
