@@ -17,6 +17,7 @@ button,select,input,textarea{font:inherit}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes splashOut{to{opacity:0;visibility:hidden}}
 @keyframes floaty{50%{transform:translateY(-5px)}}
+@keyframes popIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
 .rise{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
 #splash{position:fixed;inset:0;background:linear-gradient(140deg,#fff,var(--sky));display:grid;place-items:center;z-index:99;animation:splashOut .5s 1.2s forwards}
 #splash .in{text-align:center}#splash img{width:96px;animation:floaty 2s ease-in-out infinite}
@@ -42,6 +43,14 @@ button,select,input,textarea{font:inherit}
 .btn{background:linear-gradient(135deg,var(--gold),#dcb866);color:var(--navy);border:0;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;transition:.2s;box-shadow:0 4px 14px rgba(201,162,74,.35)}
 .btn:hover{transform:translateY(-1px)}.btn.ghost{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}.btn.navy{background:var(--navy);color:#fff;box-shadow:none}
 .btn.sm{padding:6px 12px;font-size:13px}
+/* Premium Submitted Success Pop-up */
+#okpop{position:fixed;inset:0;z-index:130;background:rgba(11,31,58,.62);backdrop-filter:blur(6px);display:none;place-items:center;padding:20px}
+#okpop.on{display:grid}
+.ok-card{width:100%;max-width:360px;background:#fff;border-radius:24px;padding:30px 24px;text-align:center;box-shadow:0 24px 60px rgba(15,42,79,.32);animation:popIn .3s cubic-bezier(.2,.8,.3,1.2) both;border-top:6px solid var(--g)}
+.ok-ico{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#1E9E6A,#34C78D);color:#fff;display:grid;place-items:center;font-size:32px;margin:0 auto 14px;box-shadow:0 10px 24px rgba(30,158,106,.35)}
+.ok-card h3{color:var(--navy);font-size:22px;margin:0 0 6px}
+.ok-card p{color:var(--mut);font-size:13.5px;margin:0 0 20px;line-height:1.5}
+/* Welcome popup for agent */
 #wpop{position:fixed;inset:0;z-index:120;background:radial-gradient(900px 500px at 15% 10%,rgba(31,99,198,.28),transparent),radial-gradient(700px 450px at 85% 90%,rgba(201,162,74,.25),transparent),linear-gradient(145deg,#0B1F3A,#0F2A4F 55%,#173D73);color:#fff;display:none;place-items:center;padding:24px;animation:rise .35s ease both}
 #wpop.on{display:grid}
 .wp-card{width:100%;max-width:460px;background:rgba(255,255,255,.08);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18);border-radius:28px;padding:34px 28px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
@@ -109,13 +118,16 @@ button,select,input,textarea{font:inherit}
 .pin{position:absolute;top:-7px;width:6px;height:32px;background:#fff;border-radius:999px;transition:left 1.2s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 0 3px rgba(201,162,74,.65),0 6px 14px rgba(0,0,0,.35);transform:translateX(-50%)}
 .pin:before{content:attr(data-v);position:absolute;top:-28px;left:50%;transform:translateX(-50%);background:#0F2A4F;color:#F3D999;border:1px solid rgba(201,162,74,.7);padding:2px 7px;border-radius:6px;font:800 10.5px Montserrat;white-space:nowrap}
 .pin:after{content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#C9A24A}
-/* 7-day bar charts */
-.bchart{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;height:140px;padding:18px 6px 2px;border-bottom:1px solid var(--line)}
-.bcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;height:100%;justify-content:flex-end}
-.bval{font:700 10px Montserrat;color:var(--navy);white-space:nowrap}
-.bbar{width:100%;max-width:34px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--blue),var(--navy));min-height:4px;transition:height .8s ease}
+/* Day-wise AHT & CFS toggle + bar charts */
+.rng-toggle{display:inline-flex;background:var(--sky);border-radius:999px;padding:3px;gap:2px}
+.rng-toggle button{border:0;background:transparent;color:var(--navy);padding:5px 12px;border-radius:999px;font:700 11.5px Montserrat;cursor:pointer;transition:.15s}
+.rng-toggle button.on{background:var(--navy);color:#fff}
+.bchart{display:flex;align-items:flex-end;justify-content:space-between;gap:5px;height:140px;padding:18px 4px 2px;border-bottom:1px solid var(--line);overflow-x:auto}
+.bcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:22px;height:100%;justify-content:flex-end}
+.bval{font:700 9.5px Montserrat;color:var(--navy);white-space:nowrap}
+.bbar{width:100%;max-width:30px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--blue),var(--navy));min-height:4px;transition:height .6s ease}
 .bbar.cfs{background:linear-gradient(180deg,#2BC48A,#158055)}
-.blbl{font:600 10px Inter;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:4px;text-align:center}
+.blbl{font:600 9.5px Inter;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:4px;text-align:center}
 /* scorecard */
 .sc{cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;padding:16px 14px 14px 18px}
 .sc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,42,79,.12)}
@@ -136,7 +148,7 @@ th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line);vertical-
 th{color:var(--mut);font-weight:600;font-size:12px;background:var(--sky2);white-space:nowrap;position:sticky;top:0}
 td.w{min-width:220px;max-width:460px;white-space:normal;line-height:1.4;font-size:12.5px}
 tr.hl td{background:#FFF8E5}tr.cl{cursor:pointer}tr.cl:hover td{background:var(--sky2)}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tools input,.tools select{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}.tools input,.tools select{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .fl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.fl span{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;cursor:pointer}.fl span.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .foot{color:var(--mut);font-size:12px;text-align:center;margin-top:24px}
 .empty{text-align:center;color:var(--mut);padding:26px}
@@ -188,6 +200,14 @@ tr.hl td{background:#FFF8E5}tr.cl{cursor:pointer}tr.cl:hover td{background:var(-
 <div id="splash"><div class="in"><img id="spl" src="logo.png" alt=""><div class="ring2"></div><b>TEAM INVICTUS</b><small>PERFORMANCE PORTAL</small></div></div>
 <div id="conf" class="conf"></div>
 <div id="wpop" onclick="if(event.target===this)closeWpop()"></div>
+<div id="okpop" onclick="if(event.target===this)closeOkpop()">
+  <div class="ok-card">
+    <div class="ok-ico">✓</div>
+    <h3 id="oktitle">Submitted!</h3>
+    <p id="okmsg">Your submission has been saved successfully.</p>
+    <button class="btn" style="width:100%" onclick="closeOkpop()">Done</button>
+  </div>
+</div>
 
 <div id="login" class="loginw">
   <div class="card login rise">
@@ -225,7 +245,8 @@ async function api(p) { const r = await fetch(API + '?' + new URLSearchParams(p)
 const S = {
   fold: {}, token: null, me: null, D: null, snap: null, as: null, page: 'home', param: null,
   det: {}, fails: null, fType: 'All', fAgent: '', fParty: '', q: '', wpopShown: false,
-  obsTab: 'ce', obsParty: '', obsHist: null,
+  dayRange: 7,
+  obsTab: 'ce', obsParty: '', obsHist: null, obsCatF: '', obsAgentF: '',
   shifts: null, rosterDraft: {}, rosterHist: null, rDateF: '', rShiftF: '', rAgentF: ''
 };
 const $ = id => document.getElementById(id);
@@ -234,6 +255,13 @@ const f2 = v => v == null ? '–' : (Math.round(v * 100) / 100).toFixed(2);
 const COL = { G: '#1E9E6A', A: '#E0A100', R: '#D64545', N: '#B8C2D4' };
 const isTL = () => S.me && S.me.role === 'tl' && !S.as;
 const agentMode = () => S.me && (S.me.role === 'agent' || S.as);
+
+function showOkpop(title, msg) {
+  $('oktitle').textContent = title || 'Submitted!';
+  $('okmsg').textContent = msg || 'Your submission has been saved successfully.';
+  $('okpop').classList.add('on');
+}
+function closeOkpop() { $('okpop').classList.remove('on'); }
 
 fetch('./data.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.ok) S.snap = j; }).catch(() => {});
 
@@ -285,7 +313,7 @@ async function doLogin() {
   } catch (e) { $('lerr').textContent = 'Cannot connect to the server (' + (e && e.message || e) + ')'; }
 }
 function logout(msg) {
-  S.cf = 0; S.wpopShown = false; closeWpop();
+  S.cf = 0; S.wpopShown = false; closeWpop(); closeOkpop();
   try { localStorage.removeItem('alb_sess'); } catch (e) {}
   S.token = null; S.me = null; S.D = null; S.as = null; S.det = {}; S.fails = null; S.obsHist = null; S.rosterHist = null;
   $('app').classList.add('hide'); $('login').classList.remove('hide'); $('lerr').textContent = msg || '';
@@ -327,7 +355,13 @@ function footer() { if (S.D) $('upd').textContent = 'Last updated: ' + new Date(
 function grp(key, title, body) { const f = !!S.fold[key]; return `<h5 class="fold" onclick="S.fold['${key}']=!S.fold['${key}'];render()"><span>${f ? '▸' : '▾'}</span> ${title}</h5><div class="grp ${f ? 'fold' : ''}">${body}</div>`; }
 function toggleDrawer(f) { const o = typeof f === 'boolean' ? f : !$('side').classList.contains('open'); $('side').classList.toggle('open', o); $('ov').classList.toggle('open', o); }
 function confetti() { const c = $('conf'), cols = ['#C9A24A', '#1F63C6', '#1E9E6A', '#E0A100', '#0F2A4F']; let t = ''; for (let i = 0; i < 46; i++) t += `<s style="left:${Math.random() * 100}%;background:${cols[i % 5]};animation-duration:${2 + Math.random() * 2.2}s;animation-delay:${Math.random() * .8}s"></s>`; c.innerHTML = t; setTimeout(() => c.innerHTML = '', 5200); }
-function go(page, param) { toggleDrawer(false); S.page = page; S.param = param || null; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function go(page, param) {
+  toggleDrawer(false);
+  // Always fetch fresh Roster / Observation when opening those pages so TL sees instant updates
+  if (page === 'troster' || page === 'roster') S.rosterHist = null;
+  if (page === 'tobs' || page === 'obs') S.obsHist = null;
+  S.page = page; S.param = param || null; render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 async function viewAs(id) { S.as = id; S.page = 'home'; S.det = {}; $('upd').textContent = 'Loading…'; if (await load()) render(); }
 async function backToTeam() { S.as = null; S.page = 'team'; S.det = {}; if (await load()) render(); }
 
@@ -338,12 +372,12 @@ function render() {
   let nav = '';
   const ni = (k, t, par) => `<div class="ni ${S.page === k && (par == null || S.param === par) ? 'on' : ''}" onclick="go('${k}'${par != null ? `,'${esc(par).replace(/'/g, "\\'")}'` : ''})">${esc(t)}</div>`;
   if (tl) {
-    nav = ni('team', '🏠 Team overview') + ni('fails', '⚠ Fail & Invalid calls') + ni('troster', '📅 Roster Requirments') + grp('kpi', 'Parameter sheets', D.params.map(n => ni('tparam', n, n)).join(''));
+    nav = ni('team', '🏠 Team overview') + ni('fails', '⚠ Fail & Invalid calls') + ni('tobs', '📝 Agent Observation') + ni('troster', '📅 Roster Requirments') + grp('kpi', 'Parameter sheets', D.params.map(n => ni('tparam', n, n)).join(''));
   } else {
     nav = ni('home', '🏠 My scorecard') + ni('kpidet', '📊 KPI Details') + ni('obs', '📝 Observation') + ni('roster', '📅 Roster Requirement') + ni('next', '🚀 Next bucket');
   }
   $('side').innerHTML = `<div class="dh"><img src="logo.png" alt=""><div><b>TEAM INVICTUS</b><small>${esc(S.me.name || '')}</small></div><button onclick="toggleDrawer(false)">✕</button></div>` + nav;
-  const v = tl ? (S.page === 'fails' ? failsView() : S.page === 'tparam' ? tparamView() : S.page === 'troster' ? tlRosterView() : teamView()) :
+  const v = tl ? (S.page === 'fails' ? failsView() : S.page === 'tparam' ? tparamView() : S.page === 'tobs' ? tlObsView() : S.page === 'troster' ? tlRosterView() : teamView()) :
     (S.page === 'next' ? nextView() : S.page === 'kpidet' ? kpiDetailsView() : S.page === 'obs' ? obsView() : S.page === 'roster' ? rosterView() : S.page === 'detail' ? detailView() : homeView());
   $('view').innerHTML = v; footer(); post();
   if (S.page === 'home' && S.D.agent && S.D.agent.bucket === 'A' && !S.cf) { S.cf = 1; confetti(); }
@@ -372,7 +406,7 @@ function bucketTrack(a) {
 }
 
 function barChart_(items, cls, unit) {
-  if (!items || !items.length) return '<div class="empty" style="padding:14px">No 7-day data available</div>';
+  if (!items || !items.length) return '<div class="empty" style="padding:14px">No data available</div>';
   const maxV = Math.max(...items.map(x => x.v), 1);
   return `<div class="bchart">${items.map(x => {
     const h = Math.max(8, Math.round(x.v / maxV * 100));
@@ -393,9 +427,13 @@ function scCard(n, a, i, nc) {
     <div class="meta" style="margin-top:4px"><span>${p.next ? `Next: <b>${esc(p.next.label)}</b>` : (p.st === 'N' ? 'No data' : 'Full ✓')}</span>${nc ? '' : '<span style="color:var(--blue)">→</span>'}</div></div>`;
 }
 
-// ---------- AGENT: home ----------
+// ---------- AGENT: home (Day-wise AHT & CFS with Last 7 / 15 Days toggle) ----------
 function homeView() {
-  const a = S.D.agent, nb = a.nextBucket, l7 = a.last7 || { aht: [], cfs: [] };
+  const a = S.D.agent, nb = a.nextBucket;
+  const raw = a.last15 || a.last7 || { aht: [], cfs: [] };
+  const ahtSlice = (raw.aht || []).slice(-S.dayRange);
+  const cfsSlice = (raw.cfs || []).slice(-S.dayRange);
+
   return `<div class="grid">
   <div class="card hero hero-prem rise">
     <div class="hrow">
@@ -423,9 +461,18 @@ function homeView() {
     </div>
   </div>
 
-  <div class="grid g2">
-    <div class="card rise"><div class="lbl" style="margin-bottom:6px">Last 7 Days — AHT (sec)</div>${barChart_(l7.aht, '', 's')}</div>
-    <div class="card rise"><div class="lbl" style="margin-bottom:6px">Last 7 Days — CFS (%)</div>${barChart_(l7.cfs, 'cfs', '%')}</div>
+  <div class="card rise">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+      <div class="lbl">Day-wise AHT & CFS — Last ${S.dayRange} Days</div>
+      <div class="rng-toggle">
+        <button class="${S.dayRange === 7 ? 'on' : ''}" onclick="S.dayRange=7;render()">Last 7 Days</button>
+        <button class="${S.dayRange === 15 ? 'on' : ''}" onclick="S.dayRange=15;render()">Last 15 Days</button>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div><div style="font:700 12px Montserrat;color:var(--navy);margin-bottom:4px">AHT (sec)</div>${barChart_(ahtSlice, '', 's')}</div>
+      <div><div style="font:700 12px Montserrat;color:#158055;margin-bottom:4px">CFS (%)</div>${barChart_(cfsSlice, 'cfs', '%')}</div>
+    </div>
   </div>
 
   <div class="lbl" style="margin-top:4px">Your KPI scorecards — tap a card for details</div>
@@ -433,7 +480,7 @@ function homeView() {
   </div>`;
 }
 
-// ---------- AGENT: KPI Details (stylish summary) ----------
+// ---------- AGENT: KPI Details ----------
 function kpiDetailsView() {
   const a = S.D.agent;
   const rows = a.order.map(n => {
@@ -456,38 +503,51 @@ function kpiDetailsView() {
   </div>`;
 }
 
-// ---------- AGENT: Observation (CE, N-CE, Complaint Escalation) ----------
+// ---------- AGENT: Observation (Blink-free + Invalid Escalation title + CE/N-CE clean) ----------
 function obsView() {
   const a = S.D.agent, key = a.id + '|' + ($('month').value || '');
-  if (!S.det[key]) { S.det[key] = 'loading'; api({ action: 'detail', token: S.token, id: a.id, month: $('month').value || '' }).then(r => { S.det[key] = r.ok ? r.details : { err: r.error }; if (S.page === 'obs') render(); }); }
-  if (!S.obsHist) { S.obsHist = 'loading'; api({ action: 'getObs', token: S.token, id: a.id }).then(r => { S.obsHist = r.ok ? r.rows : []; if (S.page === 'obs') render(); }); }
+  if (!S.det[key]) {
+    S.det[key] = 'loading';
+    api({ action: 'detail', token: S.token, id: a.id, month: $('month').value || '' })
+      .then(r => { S.det[key] = r.ok ? r.details : { err: r.error || 'Error' }; if (S.page === 'obs') render(); })
+      .catch(() => { S.det[key] = { err: 'Connection error' }; if (S.page === 'obs') render(); });
+  }
+  if (!S.obsHist) {
+    S.obsHist = 'loading';
+    api({ action: 'getObs', token: S.token, id: a.id })
+      .then(r => { S.obsHist = (r && r.ok && Array.isArray(r.rows)) ? r.rows : []; if (S.page === 'obs') render(); })
+      .catch(() => { S.obsHist = []; if (S.page === 'obs') render(); });
+  }
   const c = S.det[key];
   const obsData = (c && c !== 'loading' && !c.err && c._obs) ? c._obs : { ce: [], nce: [], cmp: [] };
   const listAll = obsData[S.obsTab] || [];
   const parties = [...new Set(listAll.map(x => x.auditParty).filter(Boolean))].sort();
   const list = listAll.filter(x => !S.obsParty || x.auditParty === S.obsParty);
   const catName = S.obsTab === 'ce' ? 'CE' : S.obsTab === 'nce' ? 'N-CE' : 'Complaint Escalation';
+  const heading = S.obsTab === 'cmp' ? 'Submit Invalid Escalation Observation' : 'Submit Call Observation';
+  const refLabel = S.obsTab === 'cmp' ? 'Complaint No' : 'Call / Ref';
 
   const body = (!c || c === 'loading') ? '<div class="empty">Loading…</div>' :
-    (!list.length ? `<div class="empty">No ${catName} records found.</div>` :
+    (c.err ? `<div class="empty">${esc(c.err)}</div>` :
+    (!list.length ? `<div class="empty">No ${S.obsTab === 'cmp' ? 'invalid complaint' : catName} records found.</div>` :
     list.map((it, idx) => `<div class="card" style="margin-bottom:10px;padding:14px">
       <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px">
-        <b>Call / Ref: ${esc(it.callId || '–')}</b>
-        <span style="color:var(--mut);font-size:12.5px">${esc(it.date)}${it.auditParty ? ' • ' + esc(it.auditParty) : ''}</span>
+        <b>${refLabel}: ${esc(it.callId || '–')}</b>
+        <span style="color:var(--mut);font-size:12.5px">${S.obsTab === 'cmp' ? 'Created: ' : ''}${esc(it.date)}${it.auditParty ? ' • ' + esc(it.auditParty) : ''}</span>
       </div>
-      <div style="font-size:13px;color:var(--tx);margin-bottom:8px">${esc(it.detail || '–')}</div>
+      <div style="font-size:13px;color:var(--tx);margin-bottom:8px;line-height:1.45">${esc(it.detail || '–')}</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <input id="obsinp_${idx}" placeholder="Write your observation here…" style="flex:1;min-width:200px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--sky2)">
         <button class="btn sm" onclick="submitObs('${catName}','${esc(it.callId).replace(/'/g,"\\'")}','${esc(it.date).replace(/'/g,"\\'")}','${esc(it.detail).replace(/'/g,"\\'").slice(0,200)}',${idx})">Save</button>
       </div>
       <div id="obsmsg_${idx}" style="font-size:12px;margin-top:4px;color:var(--g)"></div>
-    </div>`).join(''));
+    </div>`).join('')));
 
-  const hist = (S.obsHist && S.obsHist !== 'loading' && S.obsHist.length) ?
-    `<div class="card rise tw" style="margin-top:10px"><h3 style="margin-bottom:10px">My Submitted Observations</h3><table><tr><th>Date</th><th>Category</th><th>Call Number</th><th>Call Date & Time</th><th>Observation</th></tr>${S.obsHist.map(r => `<tr><td>${esc(r.at)}</td><td>${esc(r.category)}</td><td>${esc(r.callId)}</td><td>${esc(r.callDate)}</td><td class="w">${esc(r.observation)}</td></tr>`).join('')}</table></div>` : '';
+  const hist = (Array.isArray(S.obsHist) && S.obsHist.length) ?
+    `<div class="card rise tw" style="margin-top:10px"><h3 style="margin-bottom:10px">My Submitted Observations</h3><table><tr><th>Date</th><th>Category</th><th>Call / Complaint No</th><th>Created Date & Time</th><th>Observation</th></tr>${S.obsHist.map(r => `<tr><td>${esc(r.at)}</td><td>${esc(r.category)}</td><td>${esc(r.callId)}</td><td>${esc(r.callDate)}</td><td class="w">${esc(r.observation)}</td></tr>`).join('')}</table></div>` : '';
 
   return `<div class="grid">
-    <div class="card hero rise"><div class="lbl">Agent Observation</div><h2 style="margin:4px 0">Submit Call Observation</h2><p style="margin:6px 0 0;color:var(--mut);font-size:13px">Select CE, N-CE, or Complaint Escalation to write your observation (saves to Google Sheet in real time).</p></div>
+    <div class="card hero rise"><div class="lbl">Agent Observation</div><h2 style="margin:4px 0">${heading}</h2><p style="margin:6px 0 0;color:var(--mut);font-size:13px">${S.obsTab === 'cmp' ? 'Only invalid escalations are shown below with Complaint Number and Created Date & Time.' : 'Select CE, N-CE, or Complaint Escalation to write your observation (saves in real time).'}</p></div>
     <div class="fl">
       <span class="${S.obsTab === 'ce' ? 'on' : ''}" onclick="S.obsTab='ce';S.obsParty='';render()">CE (${obsData.ce.length})</span>
       <span class="${S.obsTab === 'nce' ? 'on' : ''}" onclick="S.obsTab='nce';S.obsParty='';render()">N-CE (${obsData.nce.length})</span>
@@ -506,12 +566,36 @@ async function submitObs(cat, callId, callDate, detail, idx) {
   try {
     const r = await api({ action: 'saveObs', token: S.token, category: cat, callId, callDate, detail, observation: val });
     if (!r.ok) { msg.style.color = 'var(--r)'; msg.textContent = r.error || 'Failed to save'; return; }
-    msg.style.color = 'var(--g)'; msg.textContent = '✓ Saved to Google Sheet';
-    inp.value = ''; S.obsHist = null;
+    inp.value = ''; msg.textContent = ''; S.obsHist = null;
+    showOkpop('Observation Submitted!', 'Your ' + cat + ' observation has been saved and is now visible to your Supervisor.');
+    render();
   } catch (e) { msg.style.color = 'var(--r)'; msg.textContent = 'Connection error'; }
 }
 
-// ---------- AGENT: Roster Requirement ----------
+// ---------- TL: Agent Observation ----------
+function tlObsView() {
+  if (!S.obsHist) {
+    S.obsHist = 'loading';
+    api({ action: 'getObs', token: S.token })
+      .then(r => { S.obsHist = (r && r.ok && Array.isArray(r.rows)) ? r.rows : []; if (S.page === 'tobs') render(); })
+      .catch(() => { S.obsHist = []; if (S.page === 'tobs') render(); });
+  }
+  const all = Array.isArray(S.obsHist) ? S.obsHist : [];
+  const agents = [...new Set(all.map(r => r.name))].sort();
+  const cats = [...new Set(all.map(r => r.category).filter(Boolean))].sort();
+  const L = all.filter(r => (!S.obsAgentF || r.name === S.obsAgentF) && (!S.obsCatF || r.category === S.obsCatF));
+  return `<div class="grid">
+    <div class="card hero rise"><div class="lbl">Supervisor Portal</div><h2 style="margin:4px 0">Agent Observation (${L.length})</h2></div>
+    <div class="tools">
+      <select onchange="S.obsAgentF=this.value;render()"><option value="">All agents</option>${agents.map(a => `<option ${S.obsAgentF === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select>
+      <select onchange="S.obsCatF=this.value;render()"><option value="">All categories</option>${cats.map(c => `<option ${S.obsCatF === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+      <button class="btn sm navy" onclick="S.obsHist=null;render()">⟳ Refresh</button>
+    </div>
+    <div class="card rise tw">${S.obsHist === 'loading' ? '<div class="empty">Loading…</div>' : `<table><tr><th>Submitted At</th><th>Agent</th><th>Category</th><th>Call / Complaint No</th><th>Date & Time</th><th>Observation</th></tr>${L.map(r => `<tr><td>${esc(r.at)}</td><td><b>${esc(r.name)}</b><br><small style="color:var(--mut)">${esc(r.id)}</small></td><td><b>${esc(r.category)}</b></td><td>${esc(r.callId)}</td><td>${esc(r.callDate)}</td><td class="w">${esc(r.observation)}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">No observations submitted yet</td></tr>'}</table>`}</div>
+  </div>`;
+}
+
+// ---------- AGENT: Roster Requirement (4:00 PM TOMORROW cutoff + Premium Pop-up) ----------
 function rosterDates_() {
   const now = new Date();
   const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
@@ -519,43 +603,54 @@ function rosterDates_() {
   const addMonth = (yr, mo) => {
     const days = new Date(yr, mo + 1, 0).getDate();
     for (let i = 1; i <= days; i++) {
-      const mm = String(mo + 1).padStart(2, '0'), dd = String(i).padStart(2, '0');
-      out.push(`${yr}-${mm}-${dd}`);
+      out.push(`${yr}-${String(mo + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`);
     }
   };
   addMonth(y, m);
   if (d >= 25) addMonth(m === 11 ? y + 1 : y, (m + 1) % 12);
   return out;
 }
-function isTodayLocked_(dateStr) {
+function isDateLocked_(dateStr) {
   const now = new Date();
-  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-  if (dateStr < today) return true;
-  if (dateStr === today && (now.getHours() > 16 || (now.getHours() === 16 && now.getMinutes() >= 0))) return true;
-  return false;
+  const fmt = dt => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  const today = fmt(now);
+  const tom = fmt(new Date(now.getTime() + 24 * 3600 * 1000));
+  if (dateStr <= today) return { lock: true, why: 'Past / Today' };
+  if (dateStr === tom && now.getHours() >= 16) return { lock: true, why: 'Locked (16:00 passed)' };
+  return { lock: false, why: '' };
 }
 function rosterView() {
-  if (!S.shifts) { S.shifts = 'loading'; api({ action: 'getShifts', token: S.token }).then(r => { S.shifts = r.ok ? r : { shifts: [], gender: 'M/F' }; if (S.page === 'roster') render(); }); }
-  if (!S.rosterHist) { S.rosterHist = 'loading'; api({ action: 'getRoster', token: S.token }).then(r => { S.rosterHist = r.ok ? r.rows : []; if (S.page === 'roster') render(); }); }
-  const shList = (S.shifts && S.shifts !== 'loading' && S.shifts.shifts) ? S.shifts.shifts : [];
+  if (!S.shifts) {
+    S.shifts = 'loading';
+    api({ action: 'getShifts', token: S.token })
+      .then(r => { S.shifts = (r && r.ok) ? r : { shifts: [], gender: 'M/F' }; if (S.page === 'roster') render(); })
+      .catch(() => { S.shifts = { shifts: [], gender: 'M/F' }; if (S.page === 'roster') render(); });
+  }
+  if (!S.rosterHist) {
+    S.rosterHist = 'loading';
+    api({ action: 'getRoster', token: S.token })
+      .then(r => { S.rosterHist = (r && r.ok && Array.isArray(r.rows)) ? r.rows : []; if (S.page === 'roster') render(); })
+      .catch(() => { S.rosterHist = []; if (S.page === 'roster') render(); });
+  }
+  const shList = (S.shifts && S.shifts !== 'loading' && Array.isArray(S.shifts.shifts)) ? S.shifts.shifts : [];
   const dates = rosterDates_().filter(d => !S.rDateF || d === S.rDateF);
   const rowsHtml = dates.map(d => {
-    const locked = isTodayLocked_(d);
+    const lk = isDateLocked_(d);
     const cur = S.rosterDraft[d] || { shift: '', remarks: '' };
     const opts = shList.filter(s => !S.rShiftF || s.name === S.rShiftF).map(s => `<option value="${esc(s.name)}" ${cur.shift === s.name ? 'selected' : ''}>${esc(s.name)}</option>`).join('');
-    return `<div class="r-row ${locked ? 'locked' : ''}">
-      <div><b>${d}</b>${locked ? '<div style="font-size:11px;color:var(--r)">Locked (16:00 passed)</div>' : ''}</div>
-      <select ${locked ? 'disabled' : ''} onchange="S.rosterDraft['${d}']={...(S.rosterDraft['${d}']||{}),shift:this.value}"><option value="">Select shift…</option>${opts}</select>
-      <input ${locked ? 'disabled' : ''} placeholder="Remarks (required for Dayoff / M morning)" value="${esc(cur.remarks || '')}" oninput="S.rosterDraft['${d}']={...(S.rosterDraft['${d}']||{}),remarks:this.value}">
+    return `<div class="r-row ${lk.lock ? 'locked' : ''}">
+      <div><b>${d}</b>${lk.lock ? `<div style="font-size:11px;color:var(--r)">${lk.why}</div>` : ''}</div>
+      <select ${lk.lock ? 'disabled' : ''} onchange="S.rosterDraft['${d}']={...(S.rosterDraft['${d}']||{}),shift:this.value}"><option value="">Select shift…</option>${opts}</select>
+      <input ${lk.lock ? 'disabled' : ''} placeholder="Remarks (required for Dayoff / M morning)" value="${esc(cur.remarks || '')}" oninput="S.rosterDraft['${d}']={...(S.rosterDraft['${d}']||{}),remarks:this.value}">
     </div>`;
   }).join('');
 
-  const hist = (S.rosterHist && S.rosterHist !== 'loading' && S.rosterHist.length) ?
+  const hist = (Array.isArray(S.rosterHist) && S.rosterHist.length) ?
     `<div class="card rise tw"><h3>My Submitted Requirements</h3><table><tr><th>Required Date</th><th>Shift</th><th>Remarks</th><th>Submitted At</th></tr>${S.rosterHist.map(r => `<tr><td><b>${esc(r.date)}</b></td><td>${esc(r.shift)}</td><td>${esc(r.remarks)}</td><td>${esc(r.at)}</td></tr>`).join('')}</table></div>` : '';
 
   return `<div class="grid">
     <div class="card hero rise"><div class="lbl">Roster Requirement</div><h2 style="margin:4px 0">Submit Shift Preference</h2>
-      <p style="margin:6px 0 0;color:var(--mut);font-size:13px">Today's requirement closes at <b>15:59 (locked at 16:00)</b>. Next month opens on the <b>25th</b>. Remarks are mandatory for <b>Dayoff</b> or <b>Morning shift (Male)</b>.</p></div>
+      <p style="margin:6px 0 0;color:var(--mut);font-size:13px">After <b>16:00 (4:00 PM)</b> today, <b>tomorrow's date locks</b>. Next month opens on the <b>25th</b>. Remarks are required for <b>Dayoff</b> or <b>Morning shift (Male)</b>.</p></div>
     <div class="tools">
       <input type="date" value="${esc(S.rDateF)}" onchange="S.rDateF=this.value;render()">
       <select onchange="S.rShiftF=this.value;render()"><option value="">All shifts</option>${shList.map(s => `<option value="${esc(s.name)}" ${S.rShiftF === s.name ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>
@@ -574,15 +669,21 @@ async function submitRoster() {
   try {
     const r = await api({ action: 'saveRoster', token: S.token, entries: JSON.stringify(entries) });
     if (!r.ok) { msg.style.color = 'var(--r)'; msg.textContent = r.error || 'Error'; return; }
-    msg.style.color = 'var(--g)'; msg.textContent = '✓ Saved ' + r.saved + ' requirement(s) & sorted by date!';
-    S.rosterDraft = {}; S.rosterHist = null; setTimeout(() => render(), 600);
+    S.rosterDraft = {}; S.rosterHist = null; msg.textContent = '';
+    showOkpop('Submitted!', r.saved + ' shift requirement(s) saved & sorted by date. Your Supervisor can view it immediately.');
+    render();
   } catch (e) { msg.style.color = 'var(--r)'; msg.textContent = 'Connection error'; }
 }
 
 // ---------- TL: Roster Requirments ----------
 function tlRosterView() {
-  if (!S.rosterHist) { S.rosterHist = 'loading'; api({ action: 'getRoster', token: S.token }).then(r => { S.rosterHist = r.ok ? r.rows : []; if (S.page === 'troster') render(); }); }
-  const all = (S.rosterHist && S.rosterHist !== 'loading') ? S.rosterHist : [];
+  if (!S.rosterHist) {
+    S.rosterHist = 'loading';
+    api({ action: 'getRoster', token: S.token })
+      .then(r => { S.rosterHist = (r && r.ok && Array.isArray(r.rows)) ? r.rows : []; if (S.page === 'troster') render(); })
+      .catch(() => { S.rosterHist = []; if (S.page === 'troster') render(); });
+  }
+  const all = Array.isArray(S.rosterHist) ? S.rosterHist : [];
   const agents = [...new Set(all.map(r => r.name))].sort();
   const L = all.filter(r => (!S.rDateF || r.date === S.rDateF) && (!S.rAgentF || r.name === S.rAgentF));
   return `<div class="grid">
@@ -590,7 +691,7 @@ function tlRosterView() {
     <div class="tools">
       <input type="date" value="${esc(S.rDateF)}" onchange="S.rDateF=this.value;render()">
       <select onchange="S.rAgentF=this.value;render()"><option value="">All agents</option>${agents.map(a => `<option ${S.rAgentF === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select>
-      <button class="btn sm navy" onclick="S.rDateF='';S.rAgentF='';render()">Clear</button>
+      <button class="btn sm navy" onclick="S.rDateF='';S.rAgentF='';S.rosterHist=null;render()">⟳ Refresh</button>
     </div>
     <div class="card rise tw">${S.rosterHist === 'loading' ? '<div class="empty">Loading…</div>' : `<table><tr><th>Required Date</th><th>Agent</th><th>Gender</th><th>Shift</th><th>Remarks</th><th>Submitted At</th></tr>${L.map(r => `<tr><td><b>${esc(r.date)}</b></td><td><b>${esc(r.name)}</b><br><small style="color:var(--mut)">${esc(r.id)}</small></td><td>${esc(r.gender)}</td><td>${esc(r.shift)}</td><td class="w">${esc(r.remarks)}</td><td>${esc(r.at)}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">No records</td></tr>'}</table>`}</div>
   </div>`;
