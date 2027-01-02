@@ -658,7 +658,10 @@ function rosterView() {
       .then(r => { S.rosterHist = (r && r.ok && Array.isArray(r.rows)) ? r.rows : []; if (S.page === 'roster') render(); })
       .catch(() => { S.rosterHist = []; if (S.page === 'roster') render(); });
   }
-  const shList = (S.shifts && S.shifts !== 'loading' && Array.isArray(S.shifts.shifts)) ? S.shifts.shifts : [];
+  if (S.rosterHist === 'loading' || S.shifts === 'loading') {
+    return `<div class="card hero rise"><div class="lbl">Roster Requirement</div><h2>Loading submitted shifts…</h2><p style="color:var(--mut);font-size:13px">Please wait a moment so already-submitted dates can be locked.</p></div>`;
+  }
+  const shList = (S.shifts && Array.isArray(S.shifts.shifts)) ? S.shifts.shifts : [];
   const submittedMap = {};
   if (Array.isArray(S.rosterHist)) {
     S.rosterHist.forEach(r => {
