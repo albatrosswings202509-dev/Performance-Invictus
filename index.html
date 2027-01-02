@@ -634,14 +634,19 @@ function rosterView() {
       .catch(() => { S.rosterHist = []; if (S.page === 'roster') render(); });
   }
   const shList = (S.shifts && S.shifts !== 'loading' && Array.isArray(S.shifts.shifts)) ? S.shifts.shifts : [];
+  const submittedMap = {};
+  if (Array.isArray(S.rosterHist)) {
+    S.rosterHist.forEach(r => { if (r.date) submittedMap[String(r.date).trim()] = r; });
+  }
   const dates = rosterDates_().filter(d => !S.rDateF || d === S.rDateF);
   const rowsHtml = dates.map(d => {
-    const lk = isDateLocked_(d);
-    const cur = S.rosterDraft[d] || { shift: '', remarks: '' };
+    const prev = submittedMap[d];
+    const lk = prev ? { lock: true, why: 'Already submitted (' + prev.shift + ')' } : isDateLocked_(d);
+    const cur = prev ? { shift: prev.shift || '', remarks: prev.remarks || '' } : (S.rosterDraft[d] || { shift: '', remarks: '' });
     const opts = shList.filter(s => !S.rShiftF || s.name === S.rShiftF).map(s => `<option value="${esc(s.name)}" ${cur.shift === s.name ? 'selected' : ''}>${esc(s.name)}</option>`).join('');
     return `<div class="r-row ${lk.lock ? 'locked' : ''}">
-      <div><b>${d}</b>${lk.lock ? `<div style="font-size:11px;color:var(--r)">${lk.why}</div>` : ''}</div>
-      <select ${lk.lock ? 'disabled' : ''} onchange="S.rosterDraft['${d}']={...(S.rosterDraft['${d}']||{}),shift:this.value}"><option value="">Select shift…</option>${opts}</select>
+      <div><b>${d}</b>${lk.lock ? `<div style="font-size:11px;color:${prev ? 'var(--g)' : 'var(--r)'};font-weight:600">${esc(lk.why)}</div>` : ''}</div>
+      <select ${lk.lock ? 'disabled' : ''} onchange="S.rosterDraft['${d}']={...(S.rosterDraft['${d}']||{}),shift:this.value}"><option value="">${prev ? esc(prev.shift) : 'Select shift…'}</option>${opts}</select>
       <input ${lk.lock ? 'disabled' : ''} placeholder="Remarks (required for Dayoff / M morning)" value="${esc(cur.remarks || '')}" oninput="S.rosterDraft['${d}']={...(S.rosterDraft['${d}']||{}),remarks:this.value}">
     </div>`;
   }).join('');
