@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Albatross Wings — Performance Portal</title>
+<title>Team INVICTUS — Performance Portal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 @property --p{syntax:'<number>';inherits:false;initial-value:0}
 :root{--navy:#0F2A4F;--blue:#1F63C6;--sky:#EAF3FF;--sky2:#F4F8FF;--gold:#C9A24A;--bg:#F5F8FD;--card:#fff;--line:#E3EAF5;--tx:#16243D;--mut:#6B7A93;--g:#1E9E6A;--a:#E0A100;--r:#D64545}
@@ -18,12 +18,10 @@ button,select,input{font:inherit}
 @keyframes splashOut{to{opacity:0;visibility:hidden}}
 @keyframes floaty{50%{transform:translateY(-5px)}}
 .rise{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
-/* splash */
 #splash{position:fixed;inset:0;background:linear-gradient(140deg,#fff,var(--sky));display:grid;place-items:center;z-index:99;animation:splashOut .5s 1.2s forwards}
 #splash .in{text-align:center}#splash img{width:96px;animation:floaty 2s ease-in-out infinite}
 #splash .ring2{width:54px;height:54px;border-radius:50%;margin:14px auto 0;border:4px solid var(--sky);border-top-color:var(--gold);border-right-color:var(--blue);animation:spin .9s linear infinite}
-#splash b{display:block;font:800 18px Montserrat;color:var(--navy);margin-top:10px;letter-spacing:1px}#splash small{color:var(--gold);letter-spacing:3px;font-size:10px}
-/* login */
+#splash b{display:block;font:800 18px Montserrat;color:var(--navy);margin-top:10px;letter-spacing:1.5px}#splash small{color:var(--gold);letter-spacing:3px;font-size:10px}
 .loginw{min-height:100vh;display:grid;place-items:center;padding:18px;background:radial-gradient(900px 500px at 15% 0%,#dfeaff,transparent),radial-gradient(700px 400px at 100% 100%,#f7ecd0,transparent),var(--bg)}
 .login{width:100%;max-width:400px;text-align:center;padding:28px 24px}
 .lg{position:relative;width:104px;height:94px;margin:0 auto 6px}
@@ -36,18 +34,26 @@ button,select,input{font:inherit}
 @keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
 .conf{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}.conf s{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
-.modal{position:fixed;inset:0;background:rgba(15,42,79,.5);z-index:95;display:none;place-items:center;padding:16px}.modal.on{display:grid}.modal .card{width:100%;max-width:460px}
-.modal textarea{width:100%;height:190px;border:1px solid var(--line);border-radius:12px;padding:10px;font:13px Inter;resize:none;background:var(--sky2)}.login h2{color:var(--navy);margin-top:6px}.login p.t{color:var(--gold);letter-spacing:3px;font-size:11px;margin:4px 0 18px}
+.login h2{color:var(--navy);margin-top:6px;letter-spacing:1.2px}.login p.t{color:var(--gold);letter-spacing:3px;font-size:11px;margin:4px 0 18px}
 .login input{width:100%;padding:13px;margin:6px 0;border:1px solid var(--line);border-radius:12px;background:var(--sky2)}
 .login input:focus{outline:2px solid var(--blue);background:#fff}
 .err{color:var(--r);font-size:13px;min-height:18px}
 .btn{background:linear-gradient(135deg,var(--gold),#dcb866);color:var(--navy);border:0;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;transition:.2s;box-shadow:0 4px 14px rgba(201,162,74,.35)}
 .btn:hover{transform:translateY(-1px)}.btn.ghost{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}.btn.navy{background:var(--navy);color:#fff;box-shadow:none}
 .btn.sm{padding:6px 12px;font-size:13px}
-/* shell */
+#wpop{position:fixed;inset:0;z-index:120;background:radial-gradient(900px 500px at 15% 10%,rgba(31,99,198,.28),transparent),radial-gradient(700px 450px at 85% 90%,rgba(201,162,74,.25),transparent),linear-gradient(145deg,#0B1F3A,#0F2A4F 55%,#173D73);color:#fff;display:none;place-items:center;padding:24px;animation:rise .35s ease both}
+#wpop.on{display:grid}
+.wp-card{width:100%;max-width:460px;background:rgba(255,255,255,.08);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18);border-radius:28px;padding:34px 28px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.wp-greet{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(201,162,74,.2);border:1px solid rgba(201,162,74,.45);color:#F3D999;font:700 12px Montserrat;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:14px}
+.wp-name{font:800 28px Montserrat;letter-spacing:.3px;margin:0 0 8px}
+.wp-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0 22px}
+.wp-chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);padding:5px 12px;border-radius:999px;font-size:12.5px;color:#E6EEF9}
+.wp-scorebox{background:rgba(255,255,255,.97);color:var(--navy);border-radius:20px;padding:20px;display:flex;align-items:center;justify-content:space-around;gap:14px;margin-bottom:22px}
+.wp-scorebox small{display:block;font:600 11px Montserrat;letter-spacing:1px;color:var(--mut);text-transform:uppercase;margin-bottom:4px}
+.wp-scorebox b.big{font:800 32px Montserrat;color:var(--navy);line-height:1}
 .top{background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;padding:10px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
 .brand{display:flex;align-items:center;gap:10px}.brand img{width:38px;background:#fff;border-radius:10px;padding:3px}
-.brand b{font:800 16px Montserrat;letter-spacing:.5px;display:block}.brand small{font:500 9px Inter;color:var(--gold);letter-spacing:2.5px}
+.brand b{font:800 16px Montserrat;letter-spacing:.8px;display:block}.brand small{font:500 9px Inter;color:var(--gold);letter-spacing:2.5px}
 .sp{flex:1}.top span{font-size:13px;opacity:.92}.top select{padding:7px 10px;border-radius:10px;border:0;background:rgba(255,255,255,.16);color:#fff}.top select option{color:#000}
 .shell{display:grid;grid-template-columns:230px 1fr;max-width:1380px;margin:0 auto;min-height:calc(100vh - 60px)}
 .side{padding:16px 10px;position:sticky;top:60px;align-self:start;max-height:calc(100vh - 60px);overflow:auto}
@@ -56,7 +62,6 @@ button,select,input{font:inherit}
 .ni:hover{background:var(--sky)}.ni.on{background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;box-shadow:0 6px 16px rgba(15,42,79,.25)}
 .ni i{width:8px;height:8px;border-radius:50%;flex:none}
 .side h5.fold{cursor:pointer;display:flex;gap:6px;align-items:center;padding:8px 10px;border-radius:10px;user-select:none}.side h5.fold:hover{background:var(--sky)}.grp.fold{display:none}
-.sub{margin:0 0 6px 22px;padding-left:10px;border-left:2px solid var(--line);display:flex;flex-direction:column}.sub a{padding:5px 8px;font-size:13px;color:var(--blue);cursor:pointer;border-radius:8px}.sub a:hover{background:var(--sky)}
 [id^=sec-]{scroll-margin-top:76px}
 .main{padding:18px 18px 70px;min-width:0}
 .vas{background:linear-gradient(90deg,#FFF3D1,#FFF9E6);border:1px solid #F1E2B3;border-radius:14px;padding:10px 14px;margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
@@ -71,24 +76,36 @@ button,select,input{font:inherit}
  .ov.open{display:block;position:fixed;inset:0;background:rgba(15,42,79,.45);z-index:55;animation:rise .2s both}
  .main{padding:12px 10px 70px}
 }
-/* cards */
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 6px 22px rgba(15,42,79,.05)}
 .grid{display:grid;gap:14px}.g3{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .hero{background:linear-gradient(135deg,#fff 40%,var(--sky));position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,74,.22),transparent 70%)}
+.hero-prem{background:linear-gradient(135deg,#0B1F3A 0%,#123463 60%,#1F63C6 100%);color:#fff;border:0;box-shadow:0 16px 40px rgba(15,42,79,.22)}
+.hero-prem:after{background:radial-gradient(circle,rgba(201,162,74,.28),transparent 70%)}
+.hero-prem .lbl{color:#F3D999}
+.hero-prem .ring b{background:#0F2A4F;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.hero-prem .ring b small{color:#BFD3F2}
+.hero-prem .ring{background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.16) 0)}
+.hero-prem .track .seg b{color:#E2ECFB}
+.hero-prem .track .seg em{color:#CBD8EC}
+.hero-prem .pin{background:#fff;box-shadow:0 0 0 3px rgba(201,162,74,.45)}
+.hero-prem .pin:after{border-top-color:#fff}
+.hstats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hstat{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 14px;min-width:105px}
+.hstat small{display:block;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:#C8DAF5}
+.hstat b{font:700 15px Montserrat;color:#fff}
 .hrow{display:flex;gap:22px;align-items:center;flex-wrap:wrap;position:relative;z-index:1}
 .ring{--p:0;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--blue) calc(var(--p)*1%),var(--sky) 0);transition:--p 1.3s cubic-bezier(.2,.7,.2,1)}
 .ring b{width:114px;height:114px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 30px Montserrat;text-align:center;line-height:1}
 .ring b small{display:block;font:500 11px Inter;color:var(--mut);margin-top:3px}
 .bk{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;color:#fff;font:800 17px Montserrat}.bk.big{width:54px;height:54px;font-size:28px;border-radius:16px}.bk.s{width:24px;height:24px;font-size:12px;border-radius:8px}
 .bkA{background:linear-gradient(135deg,#1E9E6A,#37c08b)}.bkB{background:linear-gradient(135deg,#1F63C6,#4c8be0)}.bkC{background:linear-gradient(135deg,#E0A100,#f0c24a)}.bkD{background:linear-gradient(135deg,#D64545,#ea7373)}
-.track{position:relative;height:14px;border-radius:9px;display:flex;overflow:visible;margin:26px 0 22px}
+.track{position:relative;height:14px;border-radius:9px;display:flex;overflow:visible;margin:28px 0 22px}
 .track .seg{height:100%;position:relative}.track .seg:first-child{border-radius:9px 0 0 9px}.track .seg:last-child{border-radius:0 9px 9px 0}
 .track .seg em{position:absolute;top:18px;right:-14px;font:600 10px Inter;color:var(--mut);font-style:normal}
 .track .seg b{position:absolute;top:-22px;left:6px;font:800 11px Montserrat;color:var(--mut)}
 .pin{position:absolute;top:-9px;width:4px;height:32px;background:var(--navy);border-radius:3px;transition:left 1.2s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 0 3px #fff}
 .pin:after{content:"";position:absolute;top:-6px;left:-4px;border:6px solid transparent;border-top-color:var(--navy)}
-/* scorecard */
 .sc{cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;padding:16px 16px 14px 20px}
 .sc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,42,79,.12)}
 .sc:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c,#B8C2D4)}
@@ -108,22 +125,28 @@ th,td{padding:10px 10px;text-align:left;border-bottom:1px solid var(--line);vert
 th{color:var(--mut);font-weight:600;font-size:12.5px;background:var(--sky2);white-space:nowrap;position:sticky;top:0}
 td.w{min-width:280px;max-width:520px;white-space:normal;line-height:1.45;font-size:13px}
 tr.hl td{background:#FFF8E5}tr.cl{cursor:pointer}tr.cl:hover td{background:var(--sky2)}
-.step{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line)}.step:last-child{border:0}
-.step .n{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 13px Montserrat;flex:none}
-.step.done .n{background:var(--g)}
-.gain{margin-left:auto;font:800 15px Montserrat;color:var(--g);white-space:nowrap}
-.pbar{display:grid;grid-template-columns:1fr;gap:4px;margin:12px 0}.pbar .row{display:flex;justify-content:space-between;font-size:13px}
-.dual{position:relative;height:12px;background:var(--sky);border-radius:9px}.dual i{position:absolute;top:0;bottom:0;left:0;border-radius:9px;transition:width 1.1s}.dual u{position:absolute;top:-4px;width:3px;height:20px;background:var(--navy);border-radius:2px;transition:left 1.1s}
-.bcol{border-radius:16px;border:1px solid var(--line);background:#fff;padding:12px;min-height:120px}
-.bcol h4{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.ac{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:var(--sky2);margin-bottom:6px;cursor:pointer;font-size:13.5px;transition:.15s}.ac:hover{background:var(--sky);transform:translateX(3px)}
+.nb-hero{background:linear-gradient(135deg,#0B1F3A,#14396B);color:#fff;border:0}
+.nb-hero .lbl{color:#F3D999}
+.nb-hero .track .seg b,.nb-hero .track .seg em{color:#DDE8F8}
+.nb-hero .pin{background:#fff}
+.nb-hero .pin:after{border-top-color:#fff}
+.nb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.nb-card{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;position:relative;overflow:hidden;transition:.18s}
+.nb-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,42,79,.09)}
+.nb-card.hit{border-color:#8CD4B5;background:linear-gradient(180deg,#F3FCF8,#fff)}
+.nb-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.nb-rank{width:26px;height:26px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 12px Montserrat}
+.nb-card.hit .nb-rank{background:var(--g)}
+.nb-gain{font:800 16px Montserrat;color:var(--g)}
+.nb-path{font-size:13px;color:var(--mut);line-height:1.5}
+.nb-path b{color:var(--tx)}
+.nb-cum{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--mut);display:flex;justify-content:space-between}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tools input,.tools select{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
 .fl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.fl span{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;cursor:pointer}.fl span.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .foot{color:var(--mut);font-size:12px;text-align:center;margin-top:24px}
 .empty{text-align:center;color:var(--mut);padding:26px}
 .back{background:none;border:0;color:var(--blue);font-weight:600;cursor:pointer;padding:0 0 10px}
 .spot{position:relative}.spot:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(31,99,198,.09),transparent 60%)}.spot:hover:after{opacity:1}
-/* TL home: agent list (matches 2nd snap style in Albatross Wings theme) */
 .al-card{padding:16px 18px}
 .al-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .al-list{display:flex;flex-direction:column;gap:8px}
@@ -139,20 +162,22 @@ tr.hl td{background:#FFF8E5}tr.cl{cursor:pointer}tr.cl:hover td{background:var(-
 .al-pill.bkB{background:#EAF3FF;color:#1852A8;border:1px solid #C2DAF9}
 .al-pill.bkC{background:#FFF6DF;color:#A17000;border:1px solid #F2DBA0}
 .al-pill.bkD{background:#FDECEC;color:#B83232;border:1px solid #F5C2C2}
-@media(max-width:600px){.ring{width:120px;height:120px}.ring b{width:90px;height:90px;font-size:24px}.sc .val{font-size:24px}}
+.pill-meet{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#E6F7F0;color:#158055;border:1px solid #B7E4D1}
+.pill-diff{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#FDECEC;color:#B83232;border:1px solid #F5C2C2}
+@media(max-width:600px){.ring{width:120px;height:120px}.ring b{width:90px;height:90px;font-size:24px}.sc .val{font-size:24px}.wp-name{font-size:24px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="splash"><div class="in"><img id="spl" src="logo.png" alt=""><div class="ring2"></div><b>ALBATROSS WINGS</b><small>WE FLY TOGETHER</small></div></div>
+<div id="splash"><div class="in"><img id="spl" src="logo.png" alt=""><div class="ring2"></div><b>TEAM INVICTUS</b><small>PERFORMANCE PORTAL</small></div></div>
 
 <div id="conf" class="conf"></div>
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="card"><h3 style="margin-bottom:8px">Copy summary</h3><textarea id="sumtxt" readonly></textarea><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" onclick="copySum()">📋 Copy</button><button class="btn navy" onclick="closeModal()">Close</button><span id="cpmsg" style="align-self:center;color:var(--g);font-size:13px"></span></div></div></div>
+<div id="wpop" onclick="if(event.target===this)closeWpop()"></div>
 
 <div id="login" class="loginw">
   <div class="card login rise">
     <div class="lg"><img src="logo.png" alt=""><b></b></div>
-    <h2>ALBATROSS WINGS</h2><p class="t">WE FLY TOGETHER</p>
+    <h2>TEAM INVICTUS</h2><p class="t">PERFORMANCE PORTAL</p>
     <input id="uid" placeholder="Employee ID" autocomplete="username" inputmode="numeric">
     <input id="pin" type="password" placeholder="PIN" autocomplete="current-password">
     <div class="err" id="lerr"></div>
@@ -164,7 +189,7 @@ tr.hl td{background:#FFF8E5}tr.cl{cursor:pointer}tr.cl:hover td{background:var(-
 <div id="app" class="hide">
   <div class="top">
     <button class="dots" onclick="toggleDrawer()" aria-label="Menu">⋮</button>
-    <div class="brand"><img src="logo.png" alt=""><div><b>ALBATROSS WINGS</b><small>WE FLY TOGETHER</small></div></div>
+    <div class="brand"><img src="logo.png" alt=""><div><b>TEAM INVICTUS</b><small>PERFORMANCE PORTAL</small></div></div>
     <div class="sp"></div>
     <span id="who"></span>
     <select id="month" onchange="refresh()"></select>
@@ -176,12 +201,14 @@ tr.hl td{background:#FFF8E5}tr.cl{cursor:pointer}tr.cl:hover td{background:var(-
 </div>
 
 <script>
-const API = 'https://script.google.com/macros/s/AKfycbylF9f9Tf2wu0gM6eAdy_5oyPiGA7iwZo-9OX9_jI8Ut_sGci6tdvTUd30KIDaUUw5l/exec';   // .../exec
-const AUTO_REFRESH_MS = 5 * 60 * 1000, IDLE_LOGOUT_MS = 15 * 60 * 1000;
+const API = 'https://script.google.com/macros/s/AKfycbylF9f9Tf2wu0gM6eAdy_5oyPiGA7iwZo-9OX9_jI8Ut_sGci6tdvTUd30KIDaUUw5l/exec';
+const AUTO_REFRESH_MS = 5 * 60 * 1000;
+const AGENT_IDLE_LOGOUT_MS = 7 * 60 * 1000;   // 7 minutes auto-logout for agents
+const TL_IDLE_LOGOUT_MS = 15 * 60 * 1000;
 async function api(p) { const r = await fetch(API + '?' + new URLSearchParams(p)); return r.json(); }
 
 // ---------- state ----------
-const S = { fold: {}, token: null, me: null, D: null, as: null, page: 'home', param: null, det: {}, fails: null, fType: 'All', fAgent: '', q: '' };
+const S = { fold: {}, token: null, me: null, D: null, snap: null, as: null, page: 'home', param: null, det: {}, fails: null, fType: 'All', fAgent: '', q: '', wpopShown: false };
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const f2 = v => v == null ? '–' : (Math.round(v * 100) / 100).toFixed(2);
@@ -189,18 +216,64 @@ const COL = { G: '#1E9E6A', A: '#E0A100', R: '#D64545', N: '#B8C2D4' };
 const isTL = () => S.me && S.me.role === 'tl' && !S.as;
 const agentMode = () => S.me && (S.me.role === 'agent' || S.as);
 
+// Pre-load ./data.json in the background so login feels instant
+fetch('./data.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).then(j => { if (j && j.ok) S.snap = j; }).catch(() => {});
+
+function buildFromSnap_(snap, me) {
+  if (!snap || !Array.isArray(snap.agents)) return null;
+  if (me.role === 'agent') {
+    const a = snap.agents.find(x => String(x.id).trim().toLowerCase() === String(me.id).trim().toLowerCase());
+    if (!a) return null;
+    return { ok: true, me, updated: snap.updated, months: snap.months || [], total: snap.agents.length, agent: a, standing: {} };
+  }
+  const mine = snap.agents.filter(x => String(x.tl || '').trim().toLowerCase() === String(me.name || '').trim().toLowerCase());
+  const team = { bucket: { A: 0, B: 0, C: 0, D: 0 }, score: mine.length ? Math.round(mine.reduce((s, x) => s + x.score, 0) / mine.length * 1000) / 1000 : null };
+  mine.forEach(x => { team.bucket[x.bucket] = (team.bucket[x.bucket] || 0) + 1; });
+  return { ok: true, me, updated: snap.updated, months: snap.months || [], params: snap.params || [], agents: mine, team, errs: snap.errs || [] };
+}
+
+function greeting_() {
+  const h = new Date().getHours();
+  if (h < 12) return 'Good Morning';
+  if (h < 17) return 'Good Afternoon';
+  return 'Good Evening';
+}
+function openWpop() {
+  if (!S.D || !S.D.agent || S.me.role !== 'agent' || S.as) return;
+  const a = S.D.agent;
+  $('wpop').innerHTML = `<div class="wp-card rise">
+    <div class="wp-greet">✨ ${greeting_()}</div>
+    <h2 class="wp-name">${esc(a.name)}</h2>
+    <div class="wp-meta">
+      <span class="wp-chip">EID: <b>${esc(a.id)}</b></span>
+      <span class="wp-chip">Skill: <b>${esc(a.skill)}</b></span>
+      <span class="wp-chip">TL: <b>${esc(a.tl)}</b></span>
+    </div>
+    <div class="wp-scorebox">
+      <div><small>Final KPI Score</small><b class="big">${f2(a.score)}</b><div style="font-size:12px;color:var(--mut);margin-top:4px">out of ${f2(a.max)}</div></div>
+      <div><small>Current Bucket</small><span class="bk big bk${a.bucket}" style="margin:4px auto 0">${a.bucket}</span></div>
+    </div>
+    <button class="btn" style="width:100%;padding:13px 18px;font-size:15px" onclick="closeWpop()">View My Dashboard →</button>
+  </div>`;
+  $('wpop').classList.add('on');
+}
+function closeWpop() { $('wpop').classList.remove('on'); }
+
 // ---------- auth / load ----------
 async function doLogin() {
   $('lerr').textContent = '';
   try {
     const r = await api({ action: 'login', id: $('uid').value, pin: $('pin').value });
     if (!r.ok) return $('lerr').textContent = r.error;
-    S.token = r.token; S.me = r.user; S.as = null;
+    S.token = r.token; S.me = r.user; S.as = null; S.wpopShown = false;
     S.page = r.user.role === 'tl' ? 'team' : 'home';
-    start(r.first && r.first.ok ? r.first : null);
+    const instant = (r.first && r.first.ok) ? r.first : buildFromSnap_(S.snap, r.user);
+    start(instant, true);
+    if (!r.first || !r.first.ok) setTimeout(() => S.token && refresh(), 50);
   } catch (e) { $('lerr').textContent = 'Cannot connect to the server (' + (e && e.message || e) + ')'; }
 }
-function logout(msg) { S.cf = 0;
+function logout(msg) {
+  S.cf = 0; S.wpopShown = false; closeWpop();
   try { localStorage.removeItem('alb_sess'); } catch (e) {}
   S.token = null; S.me = null; S.D = null; S.as = null; S.det = {}; S.fails = null;
   $('app').classList.add('hide'); $('login').classList.remove('hide'); $('lerr').textContent = msg || '';
@@ -220,35 +293,30 @@ function prefetch() {
   const a = S.D.agent, key = a.id + '|' + ($('month').value || '');
   if (!S.det[key]) { S.det[key] = 'loading'; api({ action: 'detail', token: S.token, id: a.id, month: $('month').value || '' }).then(r => { S.det[key] = r.ok ? r.details : { err: r.error }; if (S.page !== 'home' && S.page !== 'next') render(); }).catch(() => { delete S.det[key]; }); }
 }
-async function start(pre) {
+async function start(pre, fromLogin) {
   $('login').classList.add('hide'); $('app').classList.remove('hide');
   if (pre) S.D = pre; else if (!(await load())) return;
   saveSess();
   $('month').innerHTML = '<option value="">All months</option>' + (S.D.months || []).map(m => `<option>${esc(m)}</option>`).join('');
   $('month').classList.toggle('hide', !(S.D.months || []).length);
   render(); prefetch();
+  if (fromLogin && S.me && S.me.role === 'agent' && !S.wpopShown) { S.wpopShown = true; openWpop(); }
   if (!window._iv) window._iv = setInterval(() => S.token && refresh(), AUTO_REFRESH_MS);
   bumpIdle();
 }
-let idleT; function bumpIdle() { clearTimeout(idleT); idleT = setTimeout(() => logout('Logged out due to inactivity'), IDLE_LOGOUT_MS); }
+let idleT;
+function bumpIdle() {
+  clearTimeout(idleT);
+  const ms = (S.me && S.me.role === 'agent') ? AGENT_IDLE_LOGOUT_MS : TL_IDLE_LOGOUT_MS;
+  idleT = setTimeout(() => logout('Logged out automatically due to inactivity'), ms);
+}
 ['click', 'touchstart', 'keydown'].forEach(e => document.addEventListener(e, () => S.token && bumpIdle()));
 function footer() { if (S.D) $('upd').textContent = 'Last updated: ' + new Date(S.D.updated).toLocaleString() + ' • Sheet changes appear automatically within 5 minutes'; }
 
 // ---------- navigation ----------
-const ORT = [{ k: 'AHT', label: 'AHT', lo: true }, { k: 'CFS%', label: 'CFS%' }, { k: 'CE%', label: 'CE%' }];
 function grp(key, title, body) { const f = !!S.fold[key]; return `<h5 class="fold" onclick="S.fold['${key}']=!S.fold['${key}'];render()"><span>${f ? '▸' : '▾'}</span> ${title}</h5><div class="grp ${f ? 'fold' : ''}">${body}</div>`; }
 function toggleDrawer(f) { const o = typeof f === 'boolean' ? f : !$('side').classList.contains('open'); $('side').classList.toggle('open', o); $('ov').classList.toggle('open', o); }
 function confetti() { const c = $('conf'), cols = ['#C9A24A', '#1F63C6', '#1E9E6A', '#E0A100', '#0F2A4F']; let t = ''; for (let i = 0; i < 46; i++) t += `<s style="left:${Math.random() * 100}%;background:${cols[i % 5]};animation-duration:${2 + Math.random() * 2.2}s;animation-delay:${Math.random() * .8}s"></s>`; c.innerHTML = t; setTimeout(() => c.innerHTML = '', 5200); }
-function summaryText() {
-  const a = S.D.agent, nb = a.nextBucket, lines = [`📊 ${a.name} — Performance summary`, `Score: ${f2(a.score)} / ${f2(a.max)} • Bucket ${a.bucket} • Rank #${a.rank}/${S.D.total}`];
-  if (nb) lines.push(`Next bucket ${nb.b}: ${f2(nb.need)} more pts needed`); else lines.push('In Bucket A 🎉');
-  lines.push('', 'KPI:'); a.order.forEach(n => { const p = a.p[n]; lines.push(`• ${n}: ${p.disp} (target ${p.target}) → ${p.pts >= 0 ? '' : '−'}${f2(Math.abs(p.pts))}${p.bonus ? '' : '/' + f2(p.max)} pts`); });
-  return lines.join('\n');
-}
-function openSummary() { $('sumtxt').value = summaryText(); $('cpmsg').textContent = ''; $('modal').classList.add('on'); }
-function closeModal() { $('modal').classList.remove('on'); }
-async function copySum() { const t = $('sumtxt'); t.select(); try { await navigator.clipboard.writeText(t.value); $('cpmsg').textContent = '✓ Copied'; } catch (e) { try { document.execCommand('copy'); $('cpmsg').textContent = '✓ Copied'; } catch (e2) { $('cpmsg').textContent = 'Select the text and copy it manually'; } } }
-function jump(id) { const e = document.getElementById(id); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 function go(page, param) { toggleDrawer(false); S.page = page; S.param = param || null; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 async function viewAs(id) { S.as = id; S.page = 'home'; S.det = {}; $('upd').textContent = 'Loading…'; if (await load()) render(); }
 async function backToTeam() { S.as = null; S.page = 'team'; S.det = {}; if (await load()) render(); }
@@ -260,14 +328,13 @@ function render() {
   let nav = '';
   const ni = (k, t, dotc, par) => `<div class="ni ${S.page === k && (par == null || S.param === par) ? 'on' : ''}" onclick="go('${k}'${par != null ? `,'${esc(par).replace(/'/g, "\\'")}'` : ''})">${dotc ? `<i style="background:${dotc}"></i>` : ''}${esc(t)}</div>`;
   if (tl) {
-    nav = ni('team', '🏠 Team overview') + ni('fails', '⚠ Fail & Invalid calls') + grp('kpi', 'Parameter sheets', D.params.map(n => ni('tparam', n, null, n)).join('')) +
-      grp('ort', 'ORT metrics • CE · CFS · AHT', ORT.map(m => ni('tort', m.label, null, m.k)).join(''));
+    nav = ni('team', '🏠 Team overview') + ni('fails', '⚠ Fail & Invalid calls') + grp('kpi', 'Parameter sheets', D.params.map(n => ni('tparam', n, null, n)).join(''));
   } else {
     nav = ni('home', '🏠 My scorecard') + ni('next', '🚀 Next bucket');
   }
-  $('side').innerHTML = `<div class="dh"><img src="logo.png" alt=""><div><b>ALBATROSS WINGS</b><small>${esc(S.me.name || '')}</small></div><button onclick="toggleDrawer(false)">✕</button></div>` + nav;
-  const v = tl ? (S.page === 'fails' ? failsView() : S.page === 'tparam' ? tparamView() : S.page === 'tort' ? tortView() : teamView()) :
-    (S.page === 'next' ? nextView() : S.page === 'detail' ? detailView() : S.page === 'ortm' ? ortView() : homeView());
+  $('side').innerHTML = `<div class="dh"><img src="logo.png" alt=""><div><b>TEAM INVICTUS</b><small>${esc(S.me.name || '')}</small></div><button onclick="toggleDrawer(false)">✕</button></div>` + nav;
+  const v = tl ? (S.page === 'fails' ? failsView() : S.page === 'tparam' ? tparamView() : teamView()) :
+    (S.page === 'next' ? nextView() : S.page === 'detail' ? detailView() : homeView());
   $('view').innerHTML = v; footer(); post();
   if (S.page === 'home' && S.D.agent && S.D.agent.bucket === 'A' && !S.cf) { S.cf = 1; confetti(); }
 }
@@ -299,49 +366,86 @@ function scCard(n, a, i, nc) {
     <div class="nm"><span>${esc(n)}</span><span class="chip ${p.st}">${p.bonus ? (p.pts >= 0 ? '+' : '−') + f2(Math.abs(p.pts)) : f2(p.pts)}</span></div>
     <div class="val">${esc(p.disp)}</div>
     <div class="meta"><span>Target</span><b>${esc(p.target)}</b></div>
-    <div class="meta"><span>KPI score</span><b>${p.pts >= 0 ? '' : '−'}${f2(Math.abs(p.pts))}${p.bonus ? ' (bonus/penalty)' : ' / ' + f2(p.max)}</b></div>
+    <div class="meta"><span>KPI score</span><b>${p.pts >= 0 ? '' : '−'}${f2(Math.abs(p.pts))}${p.bonus ? ' (bonus/penalty)' : ' out of ' + f2(p.max)}</b></div>
     ${p.bonus ? '' : `<div class="bar"><i data-w="${w}" style="background:${col}"></i></div>`}
     <div class="meta" style="margin-top:6px"><span>${p.next ? `Next: <b>${esc(p.next.label)}</b> → +${f2(p.next.gain)}` : (p.st === 'N' ? 'No data' : 'Full score ✓')}</span>${nc ? '' : '<span style="color:var(--blue)">Details →</span>'}</div></div>`;
 }
 function homeView() {
   const a = S.D.agent, nb = a.nextBucket;
   return `<div class="grid">
-  <div class="card hero rise"><div class="hrow">
-    <div class="ring" data-p="${Math.min(100, a.score / (a.max || 4) * 100)}" style="--p:0"><b><span data-cu="${a.score}" data-d="2">0.00</span><small>of ${f2(a.max)}</small></b></div>
-    <div style="flex:1;min-width:230px">
-      <div class="lbl">${esc(a.skill)} • ${esc(a.tenure)} • TL ${esc(a.tl)}</div>
-      <h2 style="margin:4px 0 10px">${esc(a.name)}</h2>
-      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="bk big bk${a.bucket}">${a.bucket}</span>
-        <div><div style="font:700 15px Montserrat">Bucket ${a.bucket}</div>
-        <div style="color:var(--mut);font-size:13.5px">${nb ? `<b style="color:var(--navy)">${f2(nb.need)}</b> more points needed to reach Bucket <b>${nb.b}</b>` : '🎉 You are at the top (Bucket A)!'}</div></div></div>
-      <div style="color:var(--mut);font-size:12.5px;margin-top:8px">Base ${f2(a.base)} ${a.bonus >= 0 ? '+' : '−'} bonus/penalty ${f2(Math.abs(a.bonus))} • Rank #${a.rank}/${S.D.total}</div>
-    </div></div>${bucketTrack(a)}
-    <div style="display:flex;gap:8px;flex-wrap:wrap">${nb ? `<button class="btn" onclick="go('next')">Where should I focus? → </button>` : ''}<button class="btn navy" onclick="openSummary()">📋 Summary copy (WhatsApp)</button></div></div>
+  <div class="card hero hero-prem rise">
+    <div class="hrow">
+      <div class="ring" data-p="${Math.min(100, a.score / (a.max || 4) * 100)}" style="--p:0"><b><span data-cu="${a.score}" data-d="2">0.00</span><small>out of ${f2(a.max)}</small></b></div>
+      <div style="flex:1;min-width:230px">
+        <div class="lbl">${esc(a.skill)} • ${esc(a.tenure)} • TL ${esc(a.tl)}</div>
+        <h2 style="margin:6px 0 12px;font-size:28px;color:#fff">${esc(a.name)}</h2>
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+          <span class="bk big bk${a.bucket}">${a.bucket}</span>
+          <div>
+            <div style="font:700 16px Montserrat;color:#fff">Bucket ${a.bucket}</div>
+            <div style="color:#D8E6FA;font-size:13.5px">${nb ? `<b style="color:#F3D999">${f2(nb.need)}</b> more points needed to reach Bucket <b>${nb.b}</b>` : '🎉 You are at the top (Bucket A)!'}</div>
+          </div>
+        </div>
+        <div class="hstats">
+          <div class="hstat"><small>Employee ID</small><b>${esc(a.id)}</b></div>
+          <div class="hstat"><small>Base Score</small><b>${f2(a.base)}</b></div>
+          <div class="hstat"><small>Bonus / Penalty</small><b>${a.bonus >= 0 ? '+' : '−'}${f2(Math.abs(a.bonus))}</b></div>
+          <div class="hstat"><small>Team Rank</small><b>#${a.rank} / ${S.D.total}</b></div>
+        </div>
+      </div>
+    </div>
+    ${bucketTrack(a)}
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      ${nb ? `<button class="btn" onclick="go('next')">🚀 Next Bucket Roadmap →</button>` : ''}
+    </div>
+  </div>
   <div class="lbl" style="margin-top:6px">Your KPI scorecards — click a card for details</div>
   <div class="grid g3">${a.order.map((n, i) => scCard(n, a, i)).join('')}</div>
-  <div class="lbl" style="margin-top:10px">Tracking metrics (not scored) — click for day-wise details</div>
-  <div class="grid g3">${ORT.map(m => `<div class="card rise cl" style="cursor:pointer;padding:14px 16px" onclick="go('ortm','${m.k}')"><div class="lbl">${m.k === 'CFS%' ? 'CFS' : m.k === 'CE%' ? 'CE' : 'AHT'}</div><div style="font:700 24px Montserrat;color:var(--navy)">${esc(a.ort[m.k].disp)}</div><small style="color:var(--mut)">Tap to see day-wise</small></div>`).join('')}</div></div>`;
+  </div>`;
 }
 
-// ---------- AGENT: next bucket roadmap ----------
+// ---------- AGENT: redesigned next bucket roadmap ----------
 function nextView() {
   const a = S.D.agent, nb = a.nextBucket;
-  if (!nb) return `<div class="card hero rise"><h2>🎉 Bucket A</h2><p>You are in the top bucket. Score ${f2(a.score)} / ${f2(a.max)}. Keep every KPI on target to avoid penalties and score drops.</p></div>`;
+  if (!nb) return `<div class="card hero hero-prem rise"><h2>🎉 Bucket A Achieved</h2><p style="color:#D8E6FA">You are in the top bucket with <b>${f2(a.score)} out of ${f2(a.max)}</b>. Keep every KPI on target to protect your top rank.</p></div>`;
   const acts = a.order.map(n => ({ n, p: a.p[n] })).filter(x => x.p.next && x.p.next.gain > 0).sort((x, y) => y.p.next.gain - x.p.next.gain);
   let cum = 0, hit = false;
-  const steps = acts.map((x, i) => { cum += x.p.next.gain; const done = cum >= nb.need - 1e-9 && !hit; if (done) hit = true;
-    const bonus = x.p.bonus ? (x.p.band === 'Penalty' ? 'Remove the penalty' : 'Earn the bonus') : 'Improve to';
-    return `<div class="step ${done ? 'done' : ''}"><div class="n">${i + 1}</div><div style="flex:1"><b>${esc(x.n)}</b> <span class="chip ${x.p.st}">${x.p.bonus ? (x.p.pts >= 0 ? '+' : '−') + f2(Math.abs(x.p.pts)) : f2(x.p.pts)}</span>
-      <div style="font-size:13.5px;color:var(--mut)">Now <b>${esc(x.p.disp)}</b> (target ${esc(x.p.target)}) → <b style="color:var(--navy)">${bonus}: ${esc(x.p.next.label)}</b> → score ${f2(x.p.pts + x.p.next.gain)}</div>
-      <div style="font-size:12px;color:var(--mut)">Cumulative +${f2(cum)} pts${cum >= nb.need - 1e-9 ? ` ≥ ${f2(nb.need)} ✓` : ''}</div></div><div class="gain">+${f2(x.p.next.gain)}</div></div>`; }).join('');
+  const cards = acts.map((x, i) => {
+    cum += x.p.next.gain;
+    const done = cum >= nb.need - 1e-9 && !hit;
+    if (done) hit = true;
+    const bonus = x.p.bonus ? (x.p.band === 'Penalty' ? 'Remove Penalty' : 'Earn Bonus') : 'Next Target';
+    const nextScore = x.p.bonus ? ((x.p.pts + x.p.next.gain >= 0 ? '+' : '−') + f2(Math.abs(x.p.pts + x.p.next.gain))) : (f2(x.p.pts + x.p.next.gain) + ' out of ' + f2(x.p.max));
+    return `<div class="nb-card ${done ? 'hit' : ''} rise" style="animation-delay:${i * 40}ms">
+      <div class="nb-top">
+        <div style="display:flex;align-items:center;gap:8px"><div class="nb-rank">${i + 1}</div><b style="font:700 14px Montserrat">${esc(x.n)}</b></div>
+        <div class="nb-gain">+${f2(x.p.next.gain)}</div>
+      </div>
+      <div class="nb-path">
+        Current: <b>${esc(x.p.disp)}</b> (Target ${esc(x.p.target)})<br>
+        ${bonus}: <b style="color:var(--blue)">${esc(x.p.next.label)}</b><br>
+        New KPI score: <b>${nextScore}</b>
+      </div>
+      <div class="nb-cum">
+        <span>Cumulative gain: <b>+${f2(cum)} pts</b></span>
+        <span>${cum >= nb.need - 1e-9 ? '<b class="tg">✓ Bucket ' + nb.b + ' reached</b>' : f2(Math.max(0, nb.need - cum)) + ' pts left'}</span>
+      </div>
+    </div>`;
+  }).join('');
   const maxGain = acts.reduce((s, x) => s + x.p.next.gain, 0);
-  return `<div class="grid"><div class="card hero rise"><div class="lbl">Next bucket</div>
-    <h2 style="margin:6px 0">${a.bucket} <span style="color:var(--mut)">→</span> <span class="bk bk${nb.b}" style="vertical-align:middle">${nb.b}</span> &nbsp;+<span data-cu="${nb.need}" data-d="2">0</span> pts</h2>
-    <p style="margin:0;color:var(--mut)">Score ${f2(a.score)} → ${f2(nb.min)} needed. ${maxGain + 1e-9 < nb.need ? 'Even improving every KPI one step only gives ' + f2(maxGain) + ' pts, so plan this over two steps.' : 'Start with the actions at the top of the list — they add the most points.'}</p>${bucketTrack(a)}</div>
-  <div class="card rise"><h3 style="margin-bottom:6px">Where to focus (most points first)</h3>${steps || '<div class="empty">No improvement path found — please check the data.</div>'}</div></div>`;
+  return `<div class="grid">
+    <div class="card hero nb-hero rise">
+      <div class="lbl">Next Bucket Roadmap</div>
+      <h2 style="margin:6px 0 8px">Bucket ${a.bucket} <span style="color:#8FB2E5">→</span> <span class="bk bk${nb.b}" style="vertical-align:middle">${nb.b}</span> &nbsp;<span style="color:#F3D999">+<span data-cu="${nb.need}" data-d="2">0</span> pts needed</span></h2>
+      <p style="margin:0;color:#D8E6FA;font-size:13.5px">Current score <b>${f2(a.score)} out of ${f2(a.max)}</b> → <b>${f2(nb.min)}</b> required. ${maxGain + 1e-9 < nb.need ? 'Improving every KPI one step adds +' + f2(maxGain) + ' pts; plan this across two steps.' : 'Focus on the top cards below — they deliver the fastest score jump.'}</p>
+      ${bucketTrack(a)}
+    </div>
+    <div class="lbl">Priority Action Plan (Highest Point Impact First)</div>
+    <div class="nb-grid">${cards || '<div class="card empty">No improvement path found — please check the data.</div>'}</div>
+  </div>`;
 }
 
-// ---------- required-to-meet-target helpers ----------
+// ---------- required-to-meet-target helpers (LOCKED to agent's skill target) ----------
 function parseTarget(n, p) {
   const m = String(p.target || '').match(/(<=|>=|<|>)?\s*([\d.]+)\s*(%?)/); if (!m) return null;
   const pct = m[3] === '%', val = parseFloat(m[2]) / (pct ? 100 : 1), lo = ['Critical Error', 'Valid Complaint', 'AHT'].includes(n) || m[1] === '<=' || m[1] === '<';
@@ -357,25 +461,25 @@ function gapText(n, p) {
   return `<b class="tr">Below target</b> — required ${t.lo ? '≤' : '≥'} <b>${fmt(t.v)}</b>, you are at ${fmt(cur)}. Gap: <b>${g}</b> ${t.lo ? 'to reduce' : 'to improve'}.`;
 }
 function calcReq() {
-  const el = $('reqT'); if (!el) return; const G = +el.dataset.g, N = +el.dataset.n, lo = el.dataset.dir === 'lo', lab = el.dataset.l, T = parseFloat(el.value) / 100, out = $('reqOut');
-  if (!(T > 0 && T <= 1)) { out.innerHTML = lo && T === 0 ? 'A 0% target cannot be reached with past records — keep every future audit clean.' : 'Enter a target between 1 and 100.'; return; }
+  const el = $('reqOut'); if (!el) return;
+  const G = +el.dataset.g, N = +el.dataset.n, lo = el.dataset.dir === 'lo', lab = el.dataset.l, T = parseFloat(el.dataset.t);
+  if (!(T > 0 && T <= 1)) { el.innerHTML = lo && T === 0 ? 'A 0% target cannot be reached with past records — keep every future audit clean.' : ''; return; }
   const cur = N ? G / N : 0, pc = v => (Math.round(v * 10000) / 100) + '%';
   if (!lo) {
-    if (cur >= T - 1e-9) { const room = Math.floor(G / T - N + 1e-9); out.innerHTML = `✅ You are already at <b>${pc(cur)}</b>. You can afford up to <b>${Math.max(0, room)}</b> more misses before dropping below ${pc(T)}.`; }
-    else if (T >= 1) out.innerHTML = '100% cannot be reached because of past records.';
-    else { const x = Math.ceil((T * N - G) / (1 - T) - 1e-9); out.innerHTML = `Now <b>${pc(cur)}</b> (${G}/${N}). To reach <b>${pc(T)}</b> you need <b>${x}</b> more ${esc(lab)} <b>in a row</b> (no misses) → ${G + x}/${N + x} = ${pc((G + x) / (N + x))}.`; }
+    if (cur >= T - 1e-9) { const room = Math.floor(G / T - N + 1e-9); el.innerHTML = `✅ You are already at <b>${pc(cur)}</b> against the locked target of <b>${pc(T)}</b>. You can afford up to <b>${Math.max(0, room)}</b> more misses before dropping below target.`; }
+    else if (T >= 1) el.innerHTML = '100% cannot be reached because of past records.';
+    else { const x = Math.ceil((T * N - G) / (1 - T) - 1e-9); el.innerHTML = `Now <b>${pc(cur)}</b> (${G}/${N}). To reach your locked target of <b>${pc(T)}</b> you need <b>${x}</b> more ${esc(lab)} <b>in a row</b> (no misses) → ${G + x}/${N + x} = ${pc((G + x) / (N + x))}.`; }
   } else {
-    if (cur <= T + 1e-9) out.innerHTML = `✅ You are at <b>${pc(cur)}</b>, already within ${pc(T)}.`;
-    else { const y = Math.ceil(G / T - N - 1e-9); out.innerHTML = `Now <b>${pc(cur)}</b> (${G}/${N}). To get to <b>${pc(T)}</b> you need <b>${y}</b> more clean records in a row (no new ${esc(lab)}) → ${G}/${N + y} = ${pc(G / (N + y))}.`; }
+    if (cur <= T + 1e-9) el.innerHTML = `✅ You are at <b>${pc(cur)}</b>, already within your locked target of <b>${pc(T)}</b>.`;
+    else { const y = Math.ceil(G / T - N - 1e-9); el.innerHTML = `Now <b>${pc(cur)}</b> (${G}/${N}). To get to your locked target of <b>${pc(T)}</b> you need <b>${y}</b> more clean records in a row (no new ${esc(lab)}) → ${G}/${N + y} = ${pc(G / (N + y))}.`; }
   }
 }
 function reqBox(n, p, d) {
   const g = gapText(n, p); let calc = '';
   if (d && d.counts && d.counts.total) {
-    const t = parseTarget(n, p), def = t ? Math.round(t.v * 10000) / 100 : 93, c = d.counts;
-    calc = `<div style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)"><div class="lbl" style="margin-bottom:6px">Required to reach a target %</div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span>Target</span><input id="reqT" type="number" step="0.5" min="1" max="100" value="${def}" data-g="${c.good}" data-n="${c.total}" data-dir="${c.dir}" data-l="${esc(c.label)}" oninput="calcReq()" style="width:90px;padding:8px 10px;border:1px solid var(--line);border-radius:10px"><span>%</span><span style="color:var(--mut);font-size:12.5px">(type any target, e.g. 93)</span></div>
-      <div id="reqOut" style="margin-top:10px;font-size:14px;line-height:1.5"></div></div>`;
+    const t = parseTarget(n, p), targetVal = t ? t.v : 0.93, c = d.counts;
+    calc = `<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)"><div class="lbl" style="margin-bottom:6px">Locked Target Requirement (${esc(p.target)})</div>
+      <div id="reqOut" data-g="${c.good}" data-n="${c.total}" data-dir="${c.dir}" data-l="${esc(c.label)}" data-t="${targetVal}" style="font-size:14px;line-height:1.5"></div></div>`;
   }
   if (!g && !calc) return '';
   return `<div class="card rise" id="sec-req" style="border-color:#F1E2B3;background:linear-gradient(90deg,#FFF9E6,#fff)"><h3 style="margin-bottom:8px">🎯 Required to meet target</h3><div style="font-size:14px;line-height:1.5">${g || ''}</div>${calc}</div>`;
@@ -393,7 +497,7 @@ function detailView() {
   const cached = S.det[key];
   if (!cached) { S.det[key] = 'loading'; api({ action: 'detail', token: S.token, id: a.id, month: $('month').value || '' }).then(r => { S.det[key] = r.ok ? r.details : { err: r.error }; if (S.page === 'detail') render(); }).catch(() => { S.det[key] = { err: 'Connection problem' }; if (S.page === 'detail') render(); }); }
   const d = cached && cached !== 'loading' ? cached[n] : null;
-  const ladder = p.ladder.map(l => { const me = l.band === p.band, nx = p.next && l.band === p.next.band; return `<tr class="${me ? 'hl' : ''}"><td>${p.bonus ? esc(l.band) + ': ' : ''}${esc(l.label)}${me ? ' <b>← you</b>' : (nx ? ' <span class="chip G">next</span>' : '')}</td><td><b>${l.pts >= 0 ? '' : '−'}${f2(Math.abs(l.pts))}</b></td></tr>`; }).join('');
+  const ladder = p.ladder.map(l => { const me = l.band === p.band, nx = p.next && l.band === p.next.band; return `<tr class="${me ? 'hl' : ''}"><td>${p.bonus ? esc(l.band) + ': ' : ''}${esc(l.label)}${me ? ' <b>← you</b>' : (nx ? ' <span class="chip G">next</span>' : '')}</td><td><b>${l.pts >= 0 ? '' : '−'}${f2(Math.abs(l.pts))}${p.bonus ? '' : ' out of ' + f2(p.max)}</b></td></tr>`; }).join('');
   let body;
   if (!cached || cached === 'loading') body = '<div class="empty">Loading details…</div>';
   else if (cached.err) body = `<div class="empty">${esc(cached.err)}</div>`;
@@ -405,35 +509,8 @@ function detailView() {
   <div id="sec-sc">${scCard(n, a, 0, true)}</div>
   ${reqBox(n, p, d)}
   <div class="grid g2"><div class="card rise" id="sec-lad"><h3 style="margin-bottom:8px">Score table</h3><div class="tw"><table><tr><th>Condition</th><th>KPI score</th></tr>${ladder}</table></div></div>
-  <div class="card rise" id="sec-how"><h3 style="margin-bottom:8px">How to earn more points</h3>${p.next ? `<p style="margin:0">Reach <b>${esc(p.next.label)}</b> to score <b>${f2(p.pts + p.next.gain)}</b> → <b class="tg">+${f2(p.next.gain)} pts</b></p>` : '<p style="margin:0">You are already in the best band for this parameter. 👏</p>'}</div></div>
+  <div class="card rise" id="sec-how"><h3 style="margin-bottom:8px">How to earn more points</h3>${p.next ? `<p style="margin:0">Reach <b>${esc(p.next.label)}</b> to score <b>${f2(p.pts + p.next.gain)}${p.bonus ? '' : ' out of ' + f2(p.max)}</b> → <b class="tg">+${f2(p.next.gain)} pts</b></p>` : '<p style="margin:0">You are already in the best band for this parameter. 👏</p>'}</div></div>
   <div class="card rise" id="sec-det"><h3 style="margin-bottom:10px">Details — call / day wise</h3>${body}</div></div>`;
-}
-
-// ---------- ORT metrics (CE / CFS / AHT) ----------
-function ortView() {
-  const a = S.D.agent, k = S.param || 'AHT', m = ORT.find(x => x.k === k) || ORT[0], o = a.ort[m.k], st = (S.D.standing.ort || {})[m.k] || {};
-  const key = a.id + '|' + ($('month').value || '');
-  if (!S.det[key]) { S.det[key] = 'loading'; api({ action: 'detail', token: S.token, id: a.id, month: $('month').value || '' }).then(r => { S.det[key] = r.ok ? r.details : { err: r.error }; if (S.page === 'ortm') render(); }).catch(() => { S.det[key] = { err: 'Connection problem' }; if (S.page === 'ortm') render(); }); }
-  const c = S.det[key], d = c && c !== 'loading' && !c.err ? c['ORT:' + m.k] : null;
-  let body;
-  if (!c || c === 'loading') body = '<div class="empty">Loading details…</div>'; else if (c.err) body = `<div class="empty">${esc(c.err)}</div>`;
-  else if (!d) body = '<div class="empty">No data</div>';
-  else body = `${d.summary.length ? `<div class="sum" style="margin-bottom:14px">${d.summary.map(s => `<div><small>${esc(s[0])}</small><b>${esc(s[1])}</b></div>`).join('')}</div>` : ''}${d.rows.length ? `<div class="tw"><table><tr>${d.cols.map(x => `<th>${esc(x)}</th>`).join('')}</tr>${d.rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>` : '<div class="empty">No day-wise data for this metric</div>'}`;
-  return `<div class="grid"><div class="card hero rise"><div class="lbl">ORT metric</div><h2 style="margin:4px 0 12px">${m.label}</h2>
-    <div class="sum"><div><small>You</small><b>${esc(o.disp)}</b></div><div><small>Team avg</small><b>${esc(st.teamDisp || '–')}</b></div></div>
-    <p style="color:var(--mut);font-size:13px;margin:12px 0 0">This metric is for tracking only (anonymous team comparison). ${m.k === 'AHT' ? 'Lower AHT is better, and AHT also has its own scored KPI page.' : ''}</p></div>
-  <div class="card rise"><h3 style="margin-bottom:10px">Day-wise details</h3>${body}</div></div>`;
-}
-function tortView() {
-  const D = S.D, k = S.param || 'AHT', m = ORT.find(x => x.k === k) || ORT[0];
-  const L = D.agents.filter(a => a.ort && a.ort[m.k]).slice().sort((x, y) => { const a = x.ort[m.k].v, b = y.ort[m.k].v; if (a == null) return 1; if (b == null) return -1; return m.lo ? b - a : a - b; });
-  const vals = L.map(a => a.ort[m.k].v).filter(v => v != null), avg = vals.length ? vals.reduce((s, v) => s + v, 0) / vals.length : null;
-  const fmt = v => v == null ? '–' : (m.k === 'AHT' ? (Math.round(v * 10) / 10) + 's' : (Math.round(v * 10000) / 100) + '%');
-  return `<div class="grid"><div class="card hero rise"><div class="lbl">ORT metric sheet</div><h2 style="margin:4px 0 10px">${m.label}</h2>
-    <div class="sum"><div><small>Team avg</small><b>${fmt(avg)}</b></div><div><small>Best</small><b class="tg">${vals.length ? fmt(m.lo ? Math.min(...vals) : Math.max(...vals)) : '–'}</b></div><div><small>Lowest</small><b class="tr">${vals.length ? fmt(m.lo ? Math.max(...vals) : Math.min(...vals)) : '–'}</b></div><div><small>Agents</small><b>${vals.length}/${L.length}</b></div></div></div>
-  <div class="card rise tw"><table><tr><th>#</th><th>Agent</th><th>Skill</th><th>${m.label}</th><th>vs team avg</th></tr>
-  ${L.map((a, i) => { const v = a.ort[m.k].v, diff = v == null || avg == null ? '–' : (m.k === 'AHT' ? (v - avg >= 0 ? '+' : '') + (Math.round((v - avg) * 10) / 10) + 's' : (v - avg >= 0 ? '+' : '') + (Math.round((v - avg) * 10000) / 100) + ' pt'); const good = v != null && avg != null && (m.lo ? v <= avg : v >= avg);
-    return `<tr class="cl" onclick="viewAs('${a.id}')"><td>${i + 1}</td><td><b>${esc(a.name)}</b><br><small style="color:var(--mut)">${esc(a.id)}</small></td><td>${esc(a.skill)}${a.tenure === 'OJT' ? ' (OJT)' : ''}</td><td><span class="dot ${v == null ? 'N' : good ? 'G' : 'R'}"></span><b>${esc(a.ort[m.k].disp)}</b></td><td>${diff}</td></tr>`; }).join('')}</table></div></div>`;
 }
 
 // ---------- TL ----------
@@ -468,7 +545,7 @@ function teamKpiCard_(n, A, i) {
     <div class="nm"><span>${esc(n)} • team</span><span class="chip ${st}">${stTxt}</span></div>
     <div class="val">${esc(disp)}</div>
     <div class="meta"><span>Target</span><b>${esc(ex.target)}</b></div>
-    <div class="meta"><span>Team avg</span><b>${avgPts >= 0 ? '' : '−'}${f2(Math.abs(avgPts))}${isBonus ? ' pts' : ' / ' + f2(maxPts) + ' pts'}</b></div>
+    <div class="meta"><span>Team avg</span><b>${avgPts >= 0 ? '' : '−'}${f2(Math.abs(avgPts))}${isBonus ? ' pts' : ' out of ' + f2(maxPts)}</b></div>
     ${isBonus ? '' : `<div class="bar"><i data-w="${w}" style="background:${col}"></i></div>`}
     <div class="meta" style="margin-top:6px"><span>${rows.length} agents</span><span style="color:var(--blue)">Details →</span></div></div>`;
 }
@@ -509,15 +586,63 @@ function teamView() {
     ${D.errs && D.errs.length ? `<div class="vas">⚠ ${esc(D.errs.join(' | '))}</div>` : ''}
   </div>`;
 }
+
+function statusCell_(n, p) {
+  const t = parseTarget(n, p);
+  if (!t || p.v == null) return '–';
+  const cur = p.v;
+  if (n === 'AHT') {
+    if (cur <= t.v + 1e-9) return `<span class="pill-meet">AHT Meet</span>`;
+    return `<span class="pill-diff">+${(Math.round((cur - t.v) * 10) / 10)}s above</span>`;
+  }
+  const meetLabel = n === 'CSAT' ? 'CFS Meet' : n === 'Empathy score' ? 'Empathy Meet' : n === 'FCR' ? 'FCR Meet' : 'Meet';
+  if (cur >= t.v - 1e-9) return `<span class="pill-meet">${meetLabel}</span>`;
+  const diff = (Math.round((t.v - cur) * 10000) / 100) + '%';
+  return `<span class="pill-diff">-${diff}</span>`;
+}
+
 function tparamView() {
   const D = S.D, n = S.param || D.params[0];
   const L = D.agents.filter(a => a.p[n]).sort((x, y) => (x.p[n].pts / (x.p[n].max || 1)) - (y.p[n].pts / (y.p[n].max || 1)) || x.score - y.score);
   const ex = (L[0] || {}).p ? L[0].p[n] : null, ok = L.filter(a => a.p[n].st === 'G').length, bad = L.filter(a => a.p[n].st === 'R').length;
+
+  const isDiffSheet = ['CSAT', 'Empathy score', 'FCR', 'Complaint Escalation Accuracy'].includes(n);
+  const isAHT = n === 'AHT';
+  const isBreak = n === 'Break Time';
+
+  let thead = '';
+  let tbody = '';
+
+  if (isBreak) {
+    thead = `<tr><th>#</th><th>Agent</th><th>Target Break</th><th>Actual Break</th><th>Extra Break</th></tr>`;
+    tbody = L.map((a, i) => {
+      const b = a.brk || { target: '–', actual: '–', extra: 'No Extra Break' };
+      const isNone = String(b.extra).toLowerCase() === 'no extra break';
+      return `<tr class="cl" onclick="viewAs('${a.id}')"><td>${i + 1}</td><td><b>${esc(a.name)}</b><br><small style="color:var(--mut)">${esc(a.id)}</small></td><td>${esc(b.target)}</td><td>${esc(b.actual)}</td><td>${isNone ? `<span class="pill-meet">No Extra Break</span>` : `<span class="pill-diff">${esc(b.extra)}</span>`}</td></tr>`;
+    }).join('');
+  } else if (isDiffSheet) {
+    thead = `<tr><th>#</th><th>Agent</th><th>Actual</th><th>Target</th><th>Difference / Status</th></tr>`;
+    tbody = L.map((a, i) => {
+      const p = a.p[n];
+      return `<tr class="cl" onclick="viewAs('${a.id}')"><td>${i + 1}</td><td><b>${esc(a.name)}</b><br><small style="color:var(--mut)">${esc(a.id)}</small></td><td><span class="dot ${p.st}"></span><b>${esc(p.disp)}</b></td><td>${esc(p.target)}</td><td>${statusCell_(n, p)}</td></tr>`;
+    }).join('');
+  } else if (isAHT) {
+    thead = `<tr><th>#</th><th>Agent</th><th>Actual AHT</th><th>Target</th><th>Above Target</th></tr>`;
+    tbody = L.map((a, i) => {
+      const p = a.p[n];
+      return `<tr class="cl" onclick="viewAs('${a.id}')"><td>${i + 1}</td><td><b>${esc(a.name)}</b><br><small style="color:var(--mut)">${esc(a.id)}</small></td><td><span class="dot ${p.st}"></span><b>${esc(p.disp)}</b></td><td>${esc(p.target)}</td><td>${statusCell_(n, p)}</td></tr>`;
+    }).join('');
+  } else {
+    thead = `<tr><th>#</th><th>Agent</th><th>Actual</th><th>Target</th></tr>`;
+    tbody = L.map((a, i) => {
+      const p = a.p[n];
+      return `<tr class="cl" onclick="viewAs('${a.id}')"><td>${i + 1}</td><td><b>${esc(a.name)}</b><br><small style="color:var(--mut)">${esc(a.id)}</small></td><td><span class="dot ${p.st}"></span><b>${esc(p.disp)}</b></td><td>${esc(p.target)}</td></tr>`;
+    }).join('');
+  }
+
   return `<div class="grid"><div class="card hero rise"><div class="lbl">Parameter sheet</div><h2 style="margin:4px 0 8px">${esc(n)}</h2>
     <div class="sum"><div><small>Target</small><b>${ex ? esc(ex.target) : '–'}</b></div><div><small>Green</small><b class="tg">${ok}</b></div><div><small>Red</small><b class="tr">${bad}</b></div><div><small>Agents</small><b>${L.length}</b></div></div></div>
-  <div class="card rise tw"><table><tr><th>#</th><th>Agent</th><th>Skill</th><th>Actual</th><th>Target</th></tr>
-  ${L.map((a, i) => { const p = a.p[n]; return `<tr class="cl" onclick="viewAs('${a.id}')"><td>${i + 1}</td><td><b>${esc(a.name)}</b><br><small style="color:var(--mut)">${esc(a.id)}</small></td><td>${esc(a.skill)}${a.tenure === 'OJT' ? ' (OJT)' : ''}</td>
-    <td><span class="dot ${p.st}"></span><b>${esc(p.disp)}</b></td><td>${esc(p.target)}</td></tr>`; }).join('')}</table></div></div>`;
+  <div class="card rise tw"><table>${thead}${tbody}</table></div></div>`;
 }
 function failsView() {
   if (!S.fails) { S.fails = 'loading'; api({ action: 'fails', token: S.token, month: $('month').value || '' }).then(r => { S.fails = r.ok ? r.items : { err: r.error }; if (S.page === 'fails') render(); }).catch(() => { S.fails = { err: 'Connection problem' }; if (S.page === 'fails') render(); }); }
@@ -537,7 +662,7 @@ function failsView() {
 (function restore() {
   try {
     const x = JSON.parse(localStorage.getItem('alb_sess') || 'null');
-    if (x && x.token && x.D && Date.now() - x.t < 6 * 3600 * 1000) { S.token = x.token; S.me = x.me; S.page = x.page === 'detail' || x.page === 'ortm' ? (x.me.role === 'tl' ? 'team' : 'home') : x.page; start(x.D); setTimeout(() => S.token && refresh(), 50); }
+    if (x && x.token && x.D && Date.now() - x.t < 6 * 3600 * 1000) { S.token = x.token; S.me = x.me; S.page = x.page === 'detail' || x.page === 'ortm' ? (x.me.role === 'tl' ? 'team' : 'home') : x.page; start(x.D, false); setTimeout(() => S.token && refresh(), 50); }
   } catch (e) { try { localStorage.removeItem('alb_sess'); } catch (_) {} }
 })();
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && !$('login').classList.contains('hide')) doLogin(); });
