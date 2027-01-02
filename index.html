@@ -123,6 +123,22 @@ tr.hl td{background:#FFF8E5}tr.cl{cursor:pointer}tr.cl:hover td{background:var(-
 .empty{text-align:center;color:var(--mut);padding:26px}
 .back{background:none;border:0;color:var(--blue);font-weight:600;cursor:pointer;padding:0 0 10px}
 .spot{position:relative}.spot:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(31,99,198,.09),transparent 60%)}.spot:hover:after{opacity:1}
+/* TL home: agent list (matches 2nd snap style in Albatross Wings theme) */
+.al-card{padding:16px 18px}
+.al-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.al-list{display:flex;flex-direction:column;gap:8px}
+.al-row{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;transition:.18s}
+.al-row:hover{background:var(--sky2);border-color:#c7d9f2;transform:translateX(3px)}
+.al-rk{width:22px;text-align:center;font:800 13px Montserrat;color:var(--navy);flex:none}
+.al-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;display:grid;place-items:center;font:700 13px Montserrat;flex:none}
+.al-inf{flex:1;min-width:0}
+.al-inf b{display:block;font:600 14.5px Inter;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.al-inf small{display:block;font-size:12px;color:var(--mut)}
+.al-pill{padding:5px 12px;border-radius:999px;font:700 12.5px Montserrat;white-space:nowrap;flex:none}
+.al-pill.bkA{background:#E6F7F0;color:#158055;border:1px solid #B7E4D1}
+.al-pill.bkB{background:#EAF3FF;color:#1852A8;border:1px solid #C2DAF9}
+.al-pill.bkC{background:#FFF6DF;color:#A17000;border:1px solid #F2DBA0}
+.al-pill.bkD{background:#FDECEC;color:#B83232;border:1px solid #F5C2C2}
 @media(max-width:600px){.ring{width:120px;height:120px}.ring b{width:90px;height:90px;font-size:24px}.sc .val{font-size:24px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -288,7 +304,7 @@ function scCard(n, a, i, nc) {
     <div class="meta" style="margin-top:6px"><span>${p.next ? `Next: <b>${esc(p.next.label)}</b> → +${f2(p.next.gain)}` : (p.st === 'N' ? 'No data' : 'Full score ✓')}</span>${nc ? '' : '<span style="color:var(--blue)">Details →</span>'}</div></div>`;
 }
 function homeView() {
-  const a = S.D.agent, nb = a.nextBucket, st = S.D.standing;
+  const a = S.D.agent, nb = a.nextBucket;
   return `<div class="grid">
   <div class="card hero rise"><div class="hrow">
     <div class="ring" data-p="${Math.min(100, a.score / (a.max || 4) * 100)}" style="--p:0"><b><span data-cu="${a.score}" data-d="2">0.00</span><small>of ${f2(a.max)}</small></b></div>
@@ -324,7 +340,6 @@ function nextView() {
     <p style="margin:0;color:var(--mut)">Score ${f2(a.score)} → ${f2(nb.min)} needed. ${maxGain + 1e-9 < nb.need ? 'Even improving every KPI one step only gives ' + f2(maxGain) + ' pts, so plan this over two steps.' : 'Start with the actions at the top of the list — they add the most points.'}</p>${bucketTrack(a)}</div>
   <div class="card rise"><h3 style="margin-bottom:6px">Where to focus (most points first)</h3>${steps || '<div class="empty">No improvement path found — please check the data.</div>'}</div></div>`;
 }
-
 
 // ---------- required-to-meet-target helpers ----------
 function parseTarget(n, p) {
@@ -394,7 +409,6 @@ function detailView() {
   <div class="card rise" id="sec-det"><h3 style="margin-bottom:10px">Details — call / day wise</h3>${body}</div></div>`;
 }
 
-
 // ---------- ORT metrics (CE / CFS / AHT) ----------
 function ortView() {
   const a = S.D.agent, k = S.param || 'AHT', m = ORT.find(x => x.k === k) || ORT[0], o = a.ort[m.k], st = (S.D.standing.ort || {})[m.k] || {};
@@ -423,16 +437,77 @@ function tortView() {
 }
 
 // ---------- TL ----------
+function initials_(nm) {
+  const parts = String(nm || '').trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return '?';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+function teamKpiCard_(n, A, i) {
+  const rows = A.map(a => a.p[n]).filter(Boolean);
+  if (!rows.length) return '';
+  const ex = rows[0], isBonus = !!ex.bonus;
+  const vals = rows.map(p => p.v).filter(v => v != null && typeof v === 'number');
+  const bools = rows.map(p => p.v).filter(v => typeof v === 'boolean');
+  let disp = '–';
+  if (vals.length) {
+    const avg = vals.reduce((s, v) => s + v, 0) / vals.length;
+    disp = n === 'AHT' ? (Math.round(avg * 10) / 10) + 's' : (n === 'Valid Complaint' ? String(Math.round(vals.reduce((s, v) => s + v, 0))) : (Math.round(avg * 10000) / 100) + '%');
+  } else if (bools.length) {
+    disp = Math.round(bools.filter(Boolean).length / bools.length * 100) + '%';
+  }
+  const ptsArr = rows.map(p => p.pts).filter(v => typeof v === 'number');
+  const avgPts = ptsArr.length ? ptsArr.reduce((s, v) => s + v, 0) / ptsArr.length : 0;
+  const maxPts = ex.max || 0;
+  const ratio = maxPts ? Math.max(0, avgPts) / maxPts : 0;
+  const st = isBonus ? (avgPts > 0 ? 'G' : avgPts < 0 ? 'R' : 'N') : (ratio >= 0.8 ? 'G' : ratio >= 0.4 ? 'A' : 'R');
+  const col = COL[st];
+  const stTxt = isBonus ? (avgPts > 0 ? 'Bonus' : avgPts < 0 ? 'Penalty' : 'Neutral') : (ratio >= 0.8 ? 'Full' : ratio >= 0.4 ? 'Partial' : 'Low');
+  const w = isBonus ? 0 : Math.min(100, ratio * 100);
+  return `<div class="card sc spot rise" style="--c:${col};animation-delay:${i * 35}ms" onclick="go('tparam','${esc(n).replace(/'/g, "\\'")}')">
+    <div class="nm"><span>${esc(n)} • team</span><span class="chip ${st}">${stTxt}</span></div>
+    <div class="val">${esc(disp)}</div>
+    <div class="meta"><span>Target</span><b>${esc(ex.target)}</b></div>
+    <div class="meta"><span>Team avg</span><b>${avgPts >= 0 ? '' : '−'}${f2(Math.abs(avgPts))}${isBonus ? ' pts' : ' / ' + f2(maxPts) + ' pts'}</b></div>
+    ${isBonus ? '' : `<div class="bar"><i data-w="${w}" style="background:${col}"></i></div>`}
+    <div class="meta" style="margin-top:6px"><span>${rows.length} agents</span><span style="color:var(--blue)">Details →</span></div></div>`;
+}
 function teamView() {
   const D = S.D, A = D.agents, T = D.team, q = S.q.toLowerCase();
-  const cols = ['A', 'B', 'C', 'D'].map(b => {
-    const L = A.filter(a => a.bucket === b && (!q || (a.name + a.id).toLowerCase().includes(q))).sort((x, y) => y.score - x.score);
-    return `<div class="bcol rise"><h4><span class="bk bk${b}">${b}</span> ${T.bucket[b]} agents</h4>${L.map(a => `<div class="ac" onclick="viewAs('${a.id}')"><span>${esc(a.name)}</span><b>${f2(a.score)}</b></div>`).join('') || '<div class="empty" style="padding:10px">—</div>'}</div>`; }).join('');
-  return `<div class="grid"><div class="card hero rise"><div class="hrow"><div class="ring" data-p="${Math.min(100, (T.score || 0) / 4 * 100)}" style="--p:0"><b><span data-cu="${T.score || 0}" data-d="2">0</span><small>team avg</small></b></div>
-    <div><div class="lbl">Team Leader</div><h2 style="margin:4px 0">${esc(S.me.name)}</h2><p style="margin:0;color:var(--mut)">${A.length} agents • click any agent to open their portal (no login needed)</p></div></div></div>
-  <div class="tools"><input id="q" placeholder="Agent search…" value="${esc(S.q)}"></div>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">${cols}</div>
-  ${D.errs && D.errs.length ? `<div class="vas">⚠ ${esc(D.errs.join(' | '))}</div>` : ''}</div>`;
+  const kpiCards = (D.params || []).map((n, i) => teamKpiCard_(n, A, i)).join('');
+  const L = A.filter(a => !q || (a.name + ' ' + a.id).toLowerCase().includes(q)).sort((x, y) => y.score - x.score);
+  const agentRows = L.map((a, i) => `<div class="al-row" onclick="viewAs('${a.id}')">
+    <div class="al-rk">${i + 1}</div>
+    <div class="al-av">${esc(initials_(a.name))}</div>
+    <div class="al-inf"><b>${esc(a.name)}</b><small>${esc(a.id)}</small></div>
+    <div class="al-pill bk${a.bucket}">${f2(a.score)} • ${a.bucket}</div>
+  </div>`).join('') || '<div class="empty">No matching agent found</div>';
+
+  return `<div class="grid">
+    <div class="card hero rise"><div class="hrow">
+      <div class="ring" data-p="${Math.min(100, (T.score || 0) / 4 * 100)}" style="--p:0"><b><span data-cu="${T.score || 0}" data-d="2">0</span><small>team avg</small></b></div>
+      <div style="flex:1;min-width:220px">
+        <div class="lbl">Team Leader</div>
+        <h2 style="margin:4px 0 6px">${esc(S.me.name)}</h2>
+        <div style="color:var(--mut);font-size:13.5px;margin-bottom:10px">${A.length} agents • Tap a card to see every agent for that KPI, or tap an agent below for their full portal.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${['A','B','C','D'].map(b => `<span class="chip" style="background:var(--sky2);color:var(--navy);border:1px solid var(--line);font-size:12px"><span class="dot bk${b}" style="width:8px;height:8px;margin-right:4px"></span>Bucket ${b}: <b>${T.bucket[b] || 0}</b></span>`).join('')}
+        </div>
+      </div>
+    </div></div>
+
+    <div class="lbl" style="margin-top:4px">Team KPI overview — tap a card for agent-wise details</div>
+    <div class="grid g3">${kpiCards}</div>
+
+    <div class="card al-card rise" style="margin-top:6px">
+      <div class="al-head">
+        <h3>Agents of ${esc(S.me.name)}</h3>
+        <input id="q" placeholder="Search agent name or ID…" value="${esc(S.q)}" style="padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--sky2);min-width:220px">
+      </div>
+      <div class="al-list">${agentRows}</div>
+    </div>
+    ${D.errs && D.errs.length ? `<div class="vas">⚠ ${esc(D.errs.join(' | '))}</div>` : ''}
+  </div>`;
 }
 function tparamView() {
   const D = S.D, n = S.param || D.params[0];
