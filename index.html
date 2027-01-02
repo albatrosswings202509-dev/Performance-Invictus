@@ -310,7 +310,8 @@ const S = {
   det: {}, fails: null, fType: 'All', fAgent: '', fParty: '', q: '', 
   dayRange: 7,
   obsTab: 'ce', obsParty: '', obsHist: null, obsCatF: '', obsAgentF: '',
-  shifts: null, rosterDraft: {}, rosterHist: null, rDateF: '', rShiftF: '', rAgentF: ''
+  shifts: null, rosterDraft: {}, rosterHist: null, rDateF: '', rShiftF: '', rAgentF: '',
+  salesData: null, sAgentF: ''
 };
 const $ = id => document.getElementById(id);
 
@@ -437,7 +438,7 @@ async function doLogin() {
 function logout(msg) {
   S.cf = 0; closeWpop(true); closeOkpop();
   try { localStorage.removeItem('alb_sess'); } catch (e) {}
-  TI.cancel(); S.pageKey = ''; S.token = null; S.me = null; S.D = null; S.as = null; S.det = {}; S.fails = null; S.obsHist = null; S.rosterHist = null;
+  TI.cancel(); S.pageKey = ''; S.token = null; S.me = null; S.D = null; S.as = null; S.det = {}; S.fails = null; S.obsHist = null; S.rosterHist = null; S.salesData = null;
   $('app').classList.add('hide'); $('login').classList.remove('hide'); $('lerr').textContent = msg || '';
 }
 async function load() {
@@ -447,7 +448,7 @@ async function load() {
 }
 async function refresh(manual) {
   if (manual) TI.mini();
-  S.det = {}; S.fails = null; S.obsHist = null; S.rosterHist = null; $('upd').textContent = 'Loading…';
+  S.det = {}; S.fails = null; S.obsHist = null; S.rosterHist = null; S.salesData = null; S.salesData = null; $('upd').textContent = 'Loading…';
   try { if (await load()) { render(); if (manual) { $('upd').textContent = '✓ Updated'; setTimeout(footer, 1500); } } } catch (e) { $('upd').textContent = 'Connection problem — please refresh'; }
   if (manual) TI.miniEnd();
 }
@@ -483,6 +484,7 @@ function go(page, param) {
   // Always fetch fresh Roster / Observation when opening those pages so TL sees instant updates
   if (page === 'troster' || page === 'roster') S.rosterHist = null;
   if (page === 'tobs' || page === 'obs') S.obsHist = null;
+  if (page === 'tsales' || page === 'sales') S.salesData = null;
   S.page = page; S.param = param || null; const np = $('nprog'); np.classList.remove('run'); void np.offsetWidth; np.classList.add('run'); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 async function viewAs(id) { S.as = id; S.page = 'home'; S.det = {}; $('upd').textContent = 'Loading…'; TI.mini(); try { if (await load()) render(); } finally { TI.miniEnd(); } }
@@ -495,13 +497,13 @@ function render() {
   let nav = '';
   const ni = (k, t, par) => `<div class="ni ${S.page === k && (par == null || S.param === par) ? 'on' : ''}" onclick="go('${k}'${par != null ? `,'${esc(par).replace(/'/g, "\\'")}'` : ''})">${esc(t)}</div>`;
   if (tl) {
-    nav = ni('team', '🏠 Team overview') + ni('fails', '⚠ Fail & Invalid calls') + ni('tobs', '📝 Agent Observation') + ni('troster', '📅 Roster Requirments') + grp('kpi', 'Parameter sheets', D.params.map(n => ni('tparam', n, n)).join(''));
+    nav = ni('team', '🏠 Team overview') + ni('fails', '⚠ Fail & Invalid calls') + ni('tobs', '📝 Agent Observation') + ni('troster', '📅 Roster Requirments') + ni('tsales', '💰 Sales Data') + grp('kpi', 'Parameter sheets', D.params.map(n => ni('tparam', n, n)).join(''));
   } else {
-    nav = ni('home', '🏠 My scorecard') + ni('kpidet', '📊 KPI Details') + ni('obs', '📝 Observation') + ni('roster', '📅 Roster Requirement') + ni('next', '🚀 Next bucket');
+    nav = ni('home', '🏠 My scorecard') + ni('kpidet', '📊 KPI Details') + ni('obs', '📝 Observation') + ni('roster', '📅 Roster Requirement') + ni('sales', '💰 Sales Data') + ni('next', '🚀 Next bucket');
   }
   $('side').innerHTML = `<div class="dh"><i class="emb"></i><div><b>TEAM INVICTUS</b><small>${esc(S.me.name || '')}</small></div><button onclick="toggleDrawer(false)">✕</button></div>` + nav;
-  const v = tl ? (S.page === 'fails' ? failsView() : S.page === 'tparam' ? tparamView() : S.page === 'tobs' ? tlObsView() : S.page === 'troster' ? tlRosterView() : teamView()) :
-    (S.page === 'next' ? nextView() : S.page === 'kpidet' ? kpiDetailsView() : S.page === 'obs' ? obsView() : S.page === 'roster' ? rosterView() : S.page === 'detail' ? detailView() : homeView());
+  const v = tl ? (S.page === 'fails' ? failsView() : S.page === 'tparam' ? tparamView() : S.page === 'tobs' ? tlObsView() : S.page === 'troster' ? tlRosterView() : S.page === 'tsales' ? tlSalesView() : teamView()) :
+    (S.page === 'next' ? nextView() : S.page === 'kpidet' ? kpiDetailsView() : S.page === 'obs' ? obsView() : S.page === 'roster' ? rosterView() : S.page === 'sales' ? salesView() : S.page === 'detail' ? detailView() : homeView());
   const pk = S.page + '|' + S.param + '|' + S.as;
   $('view').classList.toggle('still', pk === S.pageKey); S.pageKey = pk; // no re-flash on same page
   $('view').innerHTML = v; footer(); post();
@@ -859,6 +861,105 @@ function tlRosterView() {
       <button class="btn sm navy" onclick="S.rDateF='';S.rAgentF='';S.rosterHist=null;render()">⟳ Refresh / Reset</button>
     </div>
     <div class="card rise tw">${S.rosterHist === 'loading' ? loading_() : `<table><tr><th>Required Date</th><th>Agent</th><th>Gender</th><th>Shift</th><th>Remarks</th><th>Submitted At</th></tr>${L.map(r => `<tr><td><b>${esc(r.date)}</b></td><td><b>${esc(r.name)}</b><br><small style="color:var(--mut)">${esc(r.id)}</small></td><td>${esc(r.gender)}</td><td>${esc(r.shift)}</td><td class="w">${esc(r.remarks)}</td><td>${esc(r.at)}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">No records</td></tr>'}</table>`}</div>
+  </div>`;
+}
+
+
+// ---------- Sales Data (from separate Google Sheet) ----------
+function maskPhone_(num) {
+  const s = String(num || '').trim();
+  if (!s) return '–';
+  if (s.length <= 5) return s.slice(0, 1) + '***' + s.slice(-1);
+  return s.slice(0, 3) + '****' + s.slice(-3);
+}
+function fmtMoney_(v) {
+  const n = Number(v || 0);
+  return isNaN(n) ? '0' : n.toLocaleString('en-BD', { maximumFractionDigits: 2 });
+}
+function loadSales_(targetPage) {
+  if (!S.salesData) {
+    S.salesData = 'loading';
+    api({ action: 'getSales', token: S.token })
+      .then(r => { S.salesData = (r && r.ok) ? r : { ok: false, error: (r && r.error) || 'Failed to load Sales Data' }; if (S.page === targetPage) render(); })
+      .catch(() => { S.salesData = { ok: false, error: 'Connection error' }; if (S.page === targetPage) render(); });
+  }
+}
+
+// AGENT: Sales Data (top summary cards + own rows with masked customer numbers)
+function salesView() {
+  loadSales_('sales');
+  if (S.salesData === 'loading' || !S.salesData) {
+    return `<div class="card hero rise"><div class="lbl">Sales Data</div>${loading_('Loading your sales data…')}</div>`;
+  }
+  if (!S.salesData.ok) {
+    return `<div class="card hero rise"><div class="lbl">Sales Data</div><div class="empty">${esc(S.salesData.error || 'Could not load Sales Data')}</div></div>`;
+  }
+  const sum = S.salesData.summary || { totalSales: 0, incentive: 0, rate: 0, count: 0 };
+  const rows = Array.isArray(S.salesData.rows) ? S.salesData.rows : [];
+  const ratePct = Math.round((sum.rate || 0) * 100);
+  const need = Math.max(0, 5000 - (sum.totalSales || 0));
+
+  return `<div class="grid">
+    <div class="card hero hero-prem rise">
+      <div class="lbl">My Sales Summary</div>
+      <h2 style="margin:6px 0 12px;color:#fff">${esc(S.D && S.D.agent ? S.D.agent.name : S.me.name)}</h2>
+      <div class="hstats">
+        <div class="hstat"><small>Total Sales</small><b>${fmtMoney_(sum.totalSales)}</b></div>
+        <div class="hstat"><small>Total Incentive</small><b style="color:#F3D999">${fmtMoney_(sum.incentive)} ${ratePct ? '(' + ratePct + '%)' : ''}</b></div>
+        <div class="hstat"><small>Total Entries</small><b>${sum.count || rows.length}</b></div>
+      </div>
+      <div style="margin-top:12px;font-size:13px;color:#D8E6FA">${sum.totalSales > 5000 ? '🎉 Congratulations! You unlocked the <b>8% Incentive</b>.' : `<b>${fmtMoney_(need)}</b> more sales needed to cross 5,000 and unlock <b>8% Incentive</b>.`}</div>
+    </div>
+    <div class="card rise tw">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <h3>My Sales Records</h3>
+        <button class="btn sm navy" onclick="S.salesData=null;render()">⟳ Refresh</button>
+      </div>
+      <table>
+        <tr><th>#</th><th>Agent Name</th><th>Emp ID</th><th>Customer Number</th><th>Amount</th></tr>
+        ${rows.map((r, i) => `<tr><td>${i + 1}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.empId)}</td><td>${esc(r.maskedNumber || maskPhone_(r.number))}</td><td><b>${fmtMoney_(r.amount)}</b></td></tr>`).join('') || '<tr><td colspan="5" class="empty">No sales records found for your Employee ID</td></tr>'}
+      </table>
+    </div>
+  </div>`;
+}
+
+// SUPERVISOR: Sales Data (Agent summary with Total Sales & 8% Incentive if > 5000)
+function tlSalesView() {
+  loadSales_('tsales');
+  if (S.salesData === 'loading' || !S.salesData) {
+    return `<div class="card hero rise"><div class="lbl">Team Sales Data</div>${loading_('Loading team sales data…')}</div>`;
+  }
+  if (!S.salesData.ok) {
+    return `<div class="card hero rise"><div class="lbl">Team Sales Data</div><div class="empty">${esc(S.salesData.error || 'Could not load Sales Data')}</div></div>`;
+  }
+  const all = Array.isArray(S.salesData.agents) ? S.salesData.agents : [];
+  const names = [...new Set(all.map(x => x.name).filter(Boolean))].sort();
+  const L = all.filter(x => !S.sAgentF || x.name === S.sAgentF);
+  const grandSales = L.reduce((s, x) => s + (Number(x.totalSales) || 0), 0);
+  const grandInc = L.reduce((s, x) => s + (Number(x.incentive) || 0), 0);
+  const eligible = L.filter(x => x.totalSales > 5000).length;
+
+  return `<div class="grid">
+    <div class="card hero hero-prem rise">
+      <div class="lbl">Supervisor Portal • Sales Data</div>
+      <h2 style="margin:6px 0 12px;color:#fff">Team Sales & Incentive</h2>
+      <div class="hstats">
+        <div class="hstat"><small>Total Team Sales</small><b>${fmtMoney_(grandSales)}</b></div>
+        <div class="hstat"><small>Total Incentive (8%)</small><b style="color:#F3D999">${fmtMoney_(grandInc)}</b></div>
+        <div class="hstat"><small>Eligible (&gt; 5,000)</small><b>${eligible} / ${L.length}</b></div>
+      </div>
+      <div style="margin-top:10px;font-size:12.5px;color:#D8E6FA">Commission rule: Total Sales &gt; <b>5,000</b> earns <b>8% Incentive</b>.</div>
+    </div>
+    <div class="tools">
+      <select onchange="S.sAgentF=this.value;render()"><option value="">All agents</option>${names.map(n => `<option ${S.sAgentF === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
+      <button class="btn sm navy" onclick="S.salesData=null;render()">⟳ Refresh</button>
+    </div>
+    <div class="card rise tw">
+      <table>
+        <tr><th>#</th><th>Agent Name</th><th>Emp ID</th><th>Sales Total Amount</th><th>Incentive (8%)</th></tr>
+        ${L.map((x, i) => `<tr><td>${i + 1}</td><td><b>${esc(x.name)}</b></td><td>${esc(x.empId)}</td><td><b>${fmtMoney_(x.totalSales)}</b></td><td>${x.totalSales > 5000 ? `<span class="pill-meet">${fmtMoney_(x.incentive)} (8%)</span>` : `<span style="color:var(--mut)">0</span>`}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">No sales data found</td></tr>'}
+      </table>
+    </div>
   </div>`;
 }
 
