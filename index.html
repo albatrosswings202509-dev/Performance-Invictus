@@ -675,7 +675,7 @@ async function submitRoster() {
   } catch (e) { msg.style.color = 'var(--r)'; msg.textContent = 'Connection error'; }
 }
 
-// ---------- TL: Roster Requirments ----------
+// ---------- TL: Roster Requirments (Default: tomorrow onwards, full month) ----------
 function tlRosterView() {
   if (!S.rosterHist) {
     S.rosterHist = 'loading';
@@ -683,15 +683,29 @@ function tlRosterView() {
       .then(r => { S.rosterHist = (r && r.ok && Array.isArray(r.rows)) ? r.rows : []; if (S.page === 'troster') render(); })
       .catch(() => { S.rosterHist = []; if (S.page === 'troster') render(); });
   }
+  const now = new Date();
+  const tom = new Date(now.getTime() + 24 * 3600 * 1000);
+  const tomStr = `${tom.getFullYear()}-${String(tom.getMonth() + 1).padStart(2, '0')}-${String(tom.getDate()).padStart(2, '0')}`;
+
   const all = Array.isArray(S.rosterHist) ? S.rosterHist : [];
   const agents = [...new Set(all.map(r => r.name))].sort();
-  const L = all.filter(r => (!S.rDateF || r.date === S.rDateF) && (!S.rAgentF || r.name === S.rAgentF));
+
+  const L = all.filter(r => {
+    const matchAgent = !S.rAgentF || r.name === S.rAgentF;
+    const matchDate = S.rDateF ? (r.date === S.rDateF) : (r.date >= tomStr);
+    return matchAgent && matchDate;
+  }).sort((a, b) => a.date.localeCompare(b.date));
+
   return `<div class="grid">
-    <div class="card hero rise"><div class="lbl">Team Roster Requirments</div><h2 style="margin:4px 0">${L.length} records</h2></div>
+    <div class="card hero rise">
+      <div class="lbl">Team Roster Requirments</div>
+      <h2 style="margin:4px 0">${L.length} records</h2>
+      <p style="margin:4px 0 0;color:var(--mut);font-size:13px">${S.rDateF ? 'Showing date: <b>' + esc(S.rDateF) + '</b>' : 'Showing from tomorrow (<b>' + tomStr + '</b>) onwards'}</p>
+    </div>
     <div class="tools">
       <input type="date" value="${esc(S.rDateF)}" onchange="S.rDateF=this.value;render()">
       <select onchange="S.rAgentF=this.value;render()"><option value="">All agents</option>${agents.map(a => `<option ${S.rAgentF === a ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select>
-      <button class="btn sm navy" onclick="S.rDateF='';S.rAgentF='';S.rosterHist=null;render()">⟳ Refresh</button>
+      <button class="btn sm navy" onclick="S.rDateF='';S.rAgentF='';S.rosterHist=null;render()">⟳ Refresh / Reset</button>
     </div>
     <div class="card rise tw">${S.rosterHist === 'loading' ? '<div class="empty">Loading…</div>' : `<table><tr><th>Required Date</th><th>Agent</th><th>Gender</th><th>Shift</th><th>Remarks</th><th>Submitted At</th></tr>${L.map(r => `<tr><td><b>${esc(r.date)}</b></td><td><b>${esc(r.name)}</b><br><small style="color:var(--mut)">${esc(r.id)}</small></td><td>${esc(r.gender)}</td><td>${esc(r.shift)}</td><td class="w">${esc(r.remarks)}</td><td>${esc(r.at)}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">No records</td></tr>'}</table>`}</div>
   </div>`;
