@@ -38,6 +38,8 @@ button,select,input{font:inherit}
 .login input{width:100%;padding:13px;margin:6px 0;border:1px solid var(--line);border-radius:12px;background:var(--sky2)}
 .login input:focus{outline:2px solid var(--blue);background:#fff}
 .err{color:var(--r);font-size:13px;min-height:18px}
+.author{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font:600 11.5px Inter;color:var(--mut);letter-spacing:.3px}
+.author b{color:var(--navy);font-weight:700}
 .btn{background:linear-gradient(135deg,var(--gold),#dcb866);color:var(--navy);border:0;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;transition:.2s;box-shadow:0 4px 14px rgba(201,162,74,.35)}
 .btn:hover{transform:translateY(-1px)}.btn.ghost{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}.btn.navy{background:var(--navy);color:#fff;box-shadow:none}
 .btn.sm{padding:6px 12px;font-size:13px}
@@ -86,10 +88,6 @@ button,select,input{font:inherit}
 .hero-prem .ring b{background:#0F2A4F;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .hero-prem .ring b small{color:#BFD3F2}
 .hero-prem .ring{background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.16) 0)}
-.hero-prem .track .seg b{color:#E2ECFB}
-.hero-prem .track .seg em{color:#CBD8EC}
-.hero-prem .pin{background:#fff;box-shadow:0 0 0 3px rgba(201,162,74,.45)}
-.hero-prem .pin:after{border-top-color:#fff}
 .hstats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .hstat{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 14px;min-width:105px}
 .hstat small{display:block;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:#C8DAF5}
@@ -100,12 +98,20 @@ button,select,input{font:inherit}
 .ring b small{display:block;font:500 11px Inter;color:var(--mut);margin-top:3px}
 .bk{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;color:#fff;font:800 17px Montserrat}.bk.big{width:54px;height:54px;font-size:28px;border-radius:16px}.bk.s{width:24px;height:24px;font-size:12px;border-radius:8px}
 .bkA{background:linear-gradient(135deg,#1E9E6A,#37c08b)}.bkB{background:linear-gradient(135deg,#1F63C6,#4c8be0)}.bkC{background:linear-gradient(135deg,#E0A100,#f0c24a)}.bkD{background:linear-gradient(135deg,#D64545,#ea7373)}
-.track{position:relative;height:14px;border-radius:9px;display:flex;overflow:visible;margin:28px 0 22px}
-.track .seg{height:100%;position:relative}.track .seg:first-child{border-radius:9px 0 0 9px}.track .seg:last-child{border-radius:0 9px 9px 0}
-.track .seg em{position:absolute;top:18px;right:-14px;font:600 10px Inter;color:var(--mut);font-style:normal}
-.track .seg b{position:absolute;top:-22px;left:6px;font:800 11px Montserrat;color:var(--mut)}
-.pin{position:absolute;top:-9px;width:4px;height:32px;background:var(--navy);border-radius:3px;transition:left 1.2s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 0 3px #fff}
-.pin:after{content:"";position:absolute;top:-6px;left:-4px;border:6px solid transparent;border-top-color:var(--navy)}
+/* Premium Bucket Track */
+.track{position:relative;height:18px;border-radius:999px;display:flex;overflow:visible;margin:38px 0 30px;background:rgba(255,255,255,.12);padding:3px;box-shadow:inset 0 2px 6px rgba(0,0,0,.22)}
+.track .seg{height:100%;position:relative;transition:.3s}
+.track .seg:first-child{border-radius:999px 0 0 999px}
+.track .seg:last-child{border-radius:0 999px 999px 0}
+.track .seg.D{background:linear-gradient(90deg,#C93A3A,#E85D5D)}
+.track .seg.C{background:linear-gradient(90deg,#D99100,#F5B82E)}
+.track .seg.B{background:linear-gradient(90deg,#1852A8,#3C82E8)}
+.track .seg.A{background:linear-gradient(90deg,#158055,#2BC48A)}
+.track .seg b{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font:800 11.5px Montserrat;letter-spacing:.5px;color:#E2ECFB}
+.track .seg em{position:absolute;top:22px;right:-14px;font:600 10.5px Inter;font-style:normal;color:#CBD8EC}
+.pin{position:absolute;top:-7px;width:6px;height:32px;background:#fff;border-radius:999px;transition:left 1.2s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 0 3px rgba(201,162,74,.65),0 6px 14px rgba(0,0,0,.35);transform:translateX(-50%)}
+.pin:before{content:attr(data-v);position:absolute;top:-28px;left:50%;transform:translateX(-50%);background:#0F2A4F;color:#F3D999;border:1px solid rgba(201,162,74,.7);padding:2px 7px;border-radius:6px;font:800 10.5px Montserrat;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.pin:after{content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#C9A24A}
 .sc{cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;padding:16px 16px 14px 20px}
 .sc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,42,79,.12)}
 .sc:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c,#B8C2D4)}
@@ -127,9 +133,6 @@ td.w{min-width:280px;max-width:520px;white-space:normal;line-height:1.45;font-si
 tr.hl td{background:#FFF8E5}tr.cl{cursor:pointer}tr.cl:hover td{background:var(--sky2)}
 .nb-hero{background:linear-gradient(135deg,#0B1F3A,#14396B);color:#fff;border:0}
 .nb-hero .lbl{color:#F3D999}
-.nb-hero .track .seg b,.nb-hero .track .seg em{color:#DDE8F8}
-.nb-hero .pin{background:#fff}
-.nb-hero .pin:after{border-top-color:#fff}
 .nb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
 .nb-card{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;position:relative;overflow:hidden;transition:.18s}
 .nb-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,42,79,.09)}
@@ -183,6 +186,7 @@ tr.hl td{background:#FFF8E5}tr.cl{cursor:pointer}tr.cl:hover td{background:var(-
     <div class="err" id="lerr"></div>
     <button class="btn" style="width:100%" onclick="doLogin()">Login</button>
     <div id="demo"></div>
+    <div class="author">Created by <b>Mohammed Imam Hossain</b></div>
   </div>
 </div>
 
@@ -351,14 +355,20 @@ function post() {
   const q = $('q'); if (q) q.oninput = () => { S.q = q.value; const pos = q.selectionStart; render(); const n = $('q'); n.focus(); n.setSelectionRange(pos, pos); };
 }
 
-// ---------- AGENT: home ----------
+// ---------- Premium Bucket Track ----------
 function bucketTrack(a) {
-  const th = a.thresholds.slice().sort((x, y) => x.min - y.min), mx = a.max || 4, cl = { D: '#D64545', C: '#E0A100', B: '#1F63C6', A: '#1E9E6A' };
+  const th = a.thresholds.slice().sort((x, y) => x.min - y.min), mx = a.max || 4;
   let segs = '';
-  th.forEach((t, i) => { const end = i + 1 < th.length ? th[i + 1].min : mx, w = (end - t.min) / mx * 100;
-    segs += `<div class="seg" style="width:${w}%;background:${cl[t.b]}"><b>${t.b}</b><em>${i + 1 < th.length ? f2(end) : f2(mx)}</em></div>`; });
-  return `<div class="track">${segs}<div class="pin" data-l="${Math.min(100, Math.max(0, a.score / mx * 100))}" style="left:0"></div></div>`;
+  th.forEach((t, i) => {
+    const end = i + 1 < th.length ? th[i + 1].min : mx;
+    const w = Math.max(4, (end - t.min) / mx * 100);
+    segs += `<div class="seg ${t.b}" style="width:${w}%"><b>${t.b}</b><em>${i + 1 < th.length ? f2(end) : f2(mx)}</em></div>`;
+  });
+  const pct = Math.min(100, Math.max(0, a.score / mx * 100));
+  return `<div class="track">${segs}<div class="pin" data-l="${pct}" data-v="${f2(a.score)}" style="left:0"></div></div>`;
 }
+
+// ---------- AGENT: home ----------
 function scCard(n, a, i, nc) {
   const p = a.p[n], col = COL[p.st];
   const w = p.bonus ? 0 : p.max ? Math.max(0, p.pts) / p.max * 100 : 0;
