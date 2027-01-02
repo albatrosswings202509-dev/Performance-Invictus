@@ -217,7 +217,7 @@ tr.hl td{background:#FFF8E5}tr.cl{cursor:pointer}tr.cl:hover td{background:var(-
     <input id="uid" placeholder="Employee ID" autocomplete="username" inputmode="numeric">
     <input id="pin" type="password" placeholder="PIN" autocomplete="current-password">
     <div class="err" id="lerr"></div>
-    <button class="btn" style="width:100%" onclick="doLogin()">Login</button>
+    <button id="lbtn" class="btn" style="width:100%" onclick="doLogin()">Login</button>
     <div class="author">Created by <b>Mohammed Imam Hossain</b></div>
   </div>
 </div>
@@ -302,16 +302,26 @@ function openWpop() {
 function closeWpop() { $('wpop').classList.remove('on'); }
 
 async function doLogin() {
+  const btn = $('lbtn');
   $('lerr').textContent = '';
+  if (btn) { btn.disabled = true; btn.textContent = 'Logging in…'; }
   try {
     const r = await api({ action: 'login', id: $('uid').value, pin: $('pin').value });
-    if (!r.ok) return $('lerr').textContent = r.error;
+    if (!r.ok) {
+      $('lerr').textContent = r.error;
+      if (btn) { btn.disabled = false; btn.textContent = 'Login'; }
+      return;
+    }
     S.token = r.token; S.me = r.user; S.as = null; S.wpopShown = false;
     S.page = r.user.role === 'tl' ? 'team' : 'home';
-    const instant = (r.first && r.first.ok) ? r.first : buildFromSnap_(S.snap, r.user);
+    const instant = buildFromSnap_(S.snap, r.user) || ((r.first && r.first.ok) ? r.first : null);
     start(instant, true);
     if (!r.first || !r.first.ok) setTimeout(() => S.token && refresh(), 50);
-  } catch (e) { $('lerr').textContent = 'Cannot connect to the server (' + (e && e.message || e) + ')'; }
+  } catch (e) {
+    $('lerr').textContent = 'Cannot connect to the server (' + (e && e.message || e) + ')';
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'Login'; }
+  }
 }
 function logout(msg) {
   S.cf = 0; S.wpopShown = false; closeWpop(); closeOkpop();
@@ -597,6 +607,21 @@ function tlObsView() {
 }
 
 // ---------- AGENT: Roster Requirement (4:00 PM TOMORROW cutoff + Premium Pop-up) ----------
+function normDate_(s) {
+  s = String(s || '').trim();
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+  if (m) {
+    const y = m[3].length === 2 ? '20' + m[3] : m[3];
+    return `${y}-${m[1].padStart(2,'0')}-${m[2].padStart(2,'0')}`;
+  }
+  const dt = new Date(s);
+  if (!isNaN(dt.getTime())) {
+    return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+  }
+  return s;
+}
 function rosterDates_() {
   const now = new Date();
   const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
@@ -636,7 +661,10 @@ function rosterView() {
   const shList = (S.shifts && S.shifts !== 'loading' && Array.isArray(S.shifts.shifts)) ? S.shifts.shifts : [];
   const submittedMap = {};
   if (Array.isArray(S.rosterHist)) {
-    S.rosterHist.forEach(r => { if (r.date) submittedMap[String(r.date).trim()] = r; });
+    S.rosterHist.forEach(r => {
+      const nd = normDate_(r.date);
+      if (nd) submittedMap[nd] = r;
+    });
   }
   const dates = rosterDates_().filter(d => !S.rDateF || d === S.rDateF);
   const rowsHtml = dates.map(d => {
